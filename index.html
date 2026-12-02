@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -166,11 +167,11 @@
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-edm-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
                 <div class="text-center md:text-left z-10">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-edm-100 text-edm-700 mb-2">
-                        <i class="fa-regular fa-clock"></i> Horário Padrão: 07:30 às 15:30 (MAGUÊZI,SA & EDM)
+                        <i class="fa-regular fa-clock"></i> Horário: 07:30 às 15:30 • Tolerância: 15 min (Entrada & Saída)
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Posto de Controlo de Assiduidade</h2>
                     <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-xl">
-                        Enquadre o rosto no círculo. O sistema diferencia automaticamente cada novo dia de trabalho e guarda todo o histórico para auditoria.
+                        Enquadre o rosto ou utilize o PIN. Turnos sem saída fecham automaticamente como Meio Dia (4h) na viragem do dia, e faltas (Seg–Sex) são auditadas desde o cadastro.
                     </p>
                 </div>
 
@@ -258,7 +259,7 @@
                         <i class="fa-solid fa-list-check text-edm-500"></i> Registos do Dia Atual (<span id="current-date-label">--</span>)
                     </h4>
                     <span class="text-[11px] font-semibold text-slate-400">
-                        <i class="fa-solid fa-rotate mr-1 text-edm-500"></i> Renova automaticamente ao iniciar novo dia (histórico arquivado na chefia)
+                        <i class="fa-solid fa-rotate mr-1 text-edm-500"></i> Turnos sem saída fecham automaticamente como Meio Dia (4h) ao virar o dia
                     </span>
                 </div>
                 <div id="terminal-recent-logs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -275,7 +276,7 @@
                     </div>
                     <div>
                         <h2 class="text-lg sm:text-xl font-bold">MAGUÊZI,SA (MG) & Parceria EDM — Gestão Corporativa</h2>
-                        <p class="text-xs text-slate-300">Controlo Multi-Dia • Histórico Geral Protegido • Fichas com Logótipo & Foto</p>
+                        <p class="text-xs text-slate-300">Auditoria de Faltas (Seg–Sex) • Fecho Automático Meio Dia • Credenciais no Firebase</p>
                     </div>
                 </div>
                 <div class="flex gap-2">
@@ -293,26 +294,34 @@
                 <button onclick="setAdminTab('reports')" id="tab-btn-reports" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">5. Salários & Vales</button>
                 <button onclick="setAdminTab('history')" id="tab-btn-history" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">6. Histórico Geral & Ficha 360º</button>
                 <button onclick="setAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">7. Relatórios em Ficha (Foto)</button>
-                <button onclick="setAdminTab('wipe')" id="tab-btn-wipe" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 8. Limpar Sistema (Zerar)</button>
+                <button onclick="setAdminTab('wipe')" id="tab-btn-wipe" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-shield-halved mr-1"></i> 8. Segurança & Reinício</button>
             </div>
 
             <!-- ABA 1: DASHBOARD -->
             <div id="admin-tab-dashboard" class="admin-tab-content space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-slate-500 uppercase">Equipa Total</span><div id="stat-total-workers" class="text-3xl font-extrabold text-slate-900 mt-2">0</div></div>
-                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-emerald-600 uppercase">Presentes</span><div id="stat-present-today" class="text-3xl font-extrabold text-emerald-700 mt-2">0</div></div>
-                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-rose-600 uppercase">Ausentes / Férias</span><div id="stat-absent-today" class="text-3xl font-extrabold text-rose-700 mt-2">0</div></div>
+                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-slate-500 uppercase">Equipa Ativa</span><div id="stat-total-workers" class="text-3xl font-extrabold text-slate-900 mt-2">0</div></div>
+                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-emerald-600 uppercase">Presentes na Data</span><div id="stat-present-today" class="text-3xl font-extrabold text-emerald-700 mt-2">0</div></div>
+                    <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-rose-600 uppercase">Faltas / Ausentes</span><div id="stat-absent-today" class="text-3xl font-extrabold text-rose-700 mt-2">0</div></div>
                     <div class="bg-white p-5 rounded-2xl border shadow-sm"><span class="text-xs font-semibold text-edm-600 uppercase">Taxa de Presença</span><div id="stat-avg-score" class="text-3xl font-extrabold text-edm-600 mt-2">0%</div></div>
                 </div>
 
                 <div class="bg-white rounded-3xl border shadow-sm overflow-hidden p-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-lg text-slate-800">Controlo Diário de Pontualidade</h3>
-                        <input type="date" id="filter-log-date" onchange="renderDashboard()" class="px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">Controlo Diário de Pontualidade & Faltas</h3>
+                            <p class="text-xs text-slate-500">Cruza presenças, meios dias fechados automaticamente e faltas (Seg–Sex) desde a data de cadastro.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="runAutoCloseStaleLogs(true)" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold" title="Verificar e fechar turnos abertos de dias anteriores">
+                                <i class="fa-solid fa-clock-rotate-left mr-1"></i> Verificar Fechos Pendentes
+                            </button>
+                            <input type="date" id="filter-log-date" onchange="renderDashboard()" class="px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold">
+                        </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
-                            <thead><tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b"><th class="p-3">Colaborador</th><th class="p-3">Regime</th><th class="p-3">Horários</th><th class="p-3">Normais</th><th class="p-3">Extras</th><th class="p-3">Estado</th></tr></thead>
+                            <thead><tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b"><th class="p-3">Colaborador</th><th class="p-3">Situação do Dia</th><th class="p-3">Horários</th><th class="p-3">Normais</th><th class="p-3">Extras</th><th class="p-3">Cadastro / Regime</th></tr></thead>
                             <tbody id="dashboard-logs-table" class="divide-y text-sm"></tbody>
                         </table>
                     </div>
@@ -332,7 +341,7 @@
                         </div>
                         <div id="chart-bars-container" class="h-60 flex items-end gap-3 pt-6 pb-2 px-2 border-b border-slate-800"></div>
                         <div class="flex justify-between text-xs text-slate-400 font-medium">
-                            <span>Segunda a Sexta (Turnos Ativos)</span>
+                            <span>Segunda a Sexta (Dias Úteis)</span>
                             <span class="text-edm-400"><i class="fa-solid fa-circle text-[8px]"></i> Média da Empresa</span>
                         </div>
                     </div>
@@ -343,7 +352,7 @@
                             <h3 class="text-lg font-bold text-white mt-0.5">Composição de Assiduidade</h3>
                         </div>
                         <div class="flex items-center justify-center py-4">
-                            <div class="relative w-40 h-40 rounded-full flex items-center justify-center shadow-inner" style="background: conic-gradient(#10B981 0% 65%, #F97316 65% 85%, #EF4444 85% 100%);">
+                            <div id="chart-donut-circle" class="relative w-40 h-40 rounded-full flex items-center justify-center shadow-inner" style="background: conic-gradient(#10B981 0% 65%, #F97316 65% 85%, #EF4444 85% 100%);">
                                 <div class="w-28 h-28 bg-[#0F172A] rounded-full flex flex-col items-center justify-center text-center">
                                     <span id="chart-donut-percent" class="text-2xl font-extrabold text-white">0%</span>
                                     <span class="text-[10px] text-slate-400 font-semibold uppercase">Pontualidade</span>
@@ -390,9 +399,15 @@
                                 <label class="block text-xs font-semibold mb-1">Nome Completo *</label>
                                 <input type="text" id="worker-name" required placeholder="Ex: Carlos Mondlane" class="w-full px-3 py-2 border rounded-xl text-sm">
                             </div>
-                            <div>
-                                <label class="block text-xs font-semibold mb-1">Cargo / Departamento *</label>
-                                <input type="text" id="worker-role" required placeholder="Ex: Técnico de Redes" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1">Cargo / Departamento *</label>
+                                    <input type="text" id="worker-role" required placeholder="Ex: Técnico de Redes" class="w-full px-3 py-2 border rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1" title="Data a partir da qual o sistema conta presenças e faltas (Seg–Sex)">Data Início / Cadastro *</label>
+                                    <input type="date" id="worker-created-date" required class="w-full px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold">
+                                </div>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
                                 <div>
@@ -449,7 +464,7 @@
                                 <h3 class="font-extrabold text-xl text-slate-900 flex items-center gap-2">
                                     <i class="fa-solid fa-calendar-days text-edm-600"></i> Calendário Espetacular de Assiduidade
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Visualize em cores vibrantes o desempenho mensal de cada colaborador.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Marca automaticamente Faltas (Segunda a Sexta) desde a data de cadastro do colaborador.</p>
                             </div>
                             <div class="flex gap-2 w-full sm:w-auto">
                                 <select id="calendar-worker-select" onchange="renderCalendarView()" class="px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold flex-grow"></select>
@@ -457,14 +472,15 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-slate-600 bg-slate-50 p-4 rounded-2xl border">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-bold text-slate-600 bg-slate-50 p-4 rounded-2xl border">
                             <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-sm"></span> Pontual</span>
+                            <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-500 shadow-sm"></span> Meio Dia / Atraso</span>
                             <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-edm-500 shadow-sm"></span> Horas Extras</span>
-                            <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-500 shadow-sm"></span> Férias / Folga</span>
-                            <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-rose-500 shadow-sm"></span> Falta</span>
+                            <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-blue-500 shadow-sm"></span> Justificado</span>
+                            <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-rose-500 shadow-sm"></span> Falta (Seg–Sex)</span>
                         </div>
 
-                        <div id="worker-performance-summary" class="grid grid-cols-3 gap-3"></div>
+                        <div id="worker-performance-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
                         <div class="bg-slate-50 p-5 rounded-3xl border shadow-inner">
                             <div class="grid grid-cols-7 gap-2 text-center text-xs font-extrabold text-slate-500 pb-3 border-b mb-3">
@@ -487,7 +503,7 @@
                                 <label class="block text-xs font-semibold mb-1">Comprovativo (Imagem) *</label>
                                 <input type="file" id="just-proof-input" accept="image/*" required onchange="handleProofUpload(event)" class="text-xs">
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm shadow">Aprovar e Abonar</button>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm shadow">Aprovar e Abonar Falta</button>
                         </form>
                     </div>
                 </div>
@@ -500,7 +516,7 @@
                         <div class="flex flex-col md:flex-row justify-between items-center gap-4 pb-4 border-b">
                             <div>
                                 <h3 class="font-bold text-xl text-slate-900">Demonstrativo Salarial & Recibos</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Gere o recibo individual oficial com o logótipo MAGUÊZI,SA & EDM.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Considera presenças, meios dias (4h), faltas não justificadas (Seg–Sex), atrasos (>15m) e extras.</p>
                             </div>
                             <div class="flex gap-2">
                                 <select id="report-worker-select" onchange="renderAuditReports()" class="px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold"></select>
@@ -512,7 +528,7 @@
                             <div class="space-y-2">
                                 <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">Vencimento Líquido a Receber</span>
                                 <div id="report-net-salary" class="text-3xl sm:text-4xl font-extrabold text-emerald-800">0 MT</div>
-                                <p class="text-xs text-slate-600">Base - Atrasos - Vales + Horas Extras.</p>
+                                <p class="text-xs text-slate-600">Base - Faltas - Meios Dias - Atrasos - Vales + Extras.</p>
                             </div>
                             <div class="md:col-span-2 space-y-3">
                                 <div class="flex justify-between text-xs font-bold text-slate-700">
@@ -525,10 +541,10 @@
                             </div>
                         </div>
 
-                        <div id="audit-report-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                        <div id="audit-report-stats" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
 
                         <div>
-                            <h4 class="font-bold text-sm text-slate-700 mb-3">Detalhamento por Turno</h4>
+                            <h4 class="font-bold text-sm text-slate-700 mb-3">Detalhamento Completo (Presenças, Meios Dias & Faltas)</h4>
                             <div class="overflow-x-auto border rounded-2xl">
                                 <table class="w-full text-left border-collapse">
                                     <thead><tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b"><th class="p-3">Data</th><th class="p-3">Regime / Ocorrência</th><th class="p-3">Entrada → Saída</th><th class="p-3">Atraso</th><th class="p-3">Reflexo</th></tr></thead>
@@ -577,7 +593,7 @@
                                 <h3 class="font-bold text-xl text-slate-900 flex items-center gap-2">
                                     Ficha 360º Individual do Colaborador (Auditoria com Zoom)
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Todo o histórico acumulado ao longo dos dias permanece aqui. Apenas o chefe pode eliminar registos.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Inclui presenças, meios dias fechados automaticamente e todas as faltas (Seg–Sex) desde o cadastro.</p>
                             </div>
                         </div>
                         <div class="flex flex-wrap gap-2 w-full md:w-auto">
@@ -599,7 +615,7 @@
                             <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-database text-edm-600"></i> Arquivo Histórico Geral (Todos os Dias & Turnos)
                             </h3>
-                            <p class="text-xs text-slate-500">Quando o terminal vira o dia, os registos anteriores ficam preservados aqui. Só a chefia tem permissão de exclusão.</p>
+                            <p class="text-xs text-slate-500">Quando o terminal vira o dia, turnos abertos são fechados automaticamente como Meio Dia (4h) e preservados aqui.</p>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
                             <i class="fa-solid fa-lock mr-1"></i> Protegido pela Chefia
@@ -633,7 +649,7 @@
                                     <i class="fa-solid fa-id-card-clip text-xl text-edm-600"></i>
                                     <h3 class="font-bold text-lg">Relatório Executivo em Ficha com Foto & Catálogo MAGUÊZI,SA</h3>
                                 </div>
-                                <p class="text-xs text-slate-500 mt-1">Imprime ou exporta a ficha corporativa oficial com o logótipo <strong>MAGUÊZI,SA (12.png)</strong>, foto do colaborador e todos os registos do período.</p>
+                                <p class="text-xs text-slate-500 mt-1">Imprime ou exporta a ficha corporativa oficial com presenças, meios dias e faltas (Seg–Sex) do período.</p>
                             </div>
                             <img src="12.png" alt="MAGUÊZI,SA" class="h-12 w-auto object-contain rounded-xl border border-edm-200 p-1.5 bg-amber-50/60 shrink-0" onerror="this.style.display='none'">
                         </div>
@@ -657,7 +673,7 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t">
                             <button onclick="downloadCustomExcelCSV()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-file-excel"></i> Baixar Tabela CSV
+                                <i class="fa-solid fa-file-excel"></i> Baixar Tabela CSV (Com Faltas)
                             </button>
                             <button onclick="downloadCorporatePhotoDossierPDF()" class="py-3 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-print"></i> Imprimir / Exportar Ficha com Logótipo
@@ -667,26 +683,60 @@
                 </div>
             </div>
 
-            <!-- ABA 8: LIMPEZA & REINÍCIO GERAL (ZERAR SISTEMA — SÓ CHEFE) -->
+            <!-- ABA 8: SEGURANÇA FIREBASE & REINÍCIO GERAL (EXCLUSIVO CHEFIA) -->
             <div id="admin-tab-wipe" class="admin-tab-content hidden space-y-6">
-                <div class="bg-white rounded-3xl p-8 border-2 border-rose-200 shadow-sm max-w-2xl mx-auto text-center space-y-6">
-                    <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-extrabold text-slate-900">Zerar & Reiniciar Histórico Geral (Exclusivo Chefia)</h3>
-                        <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">
-                            Esta operação elimina permanentemente todo o histórico acumulado na base de dados. Exige confirmação da senha de chefia.
-                        </p>
-                    </div>
-                    
-                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs font-semibold text-rose-800">
-                        ⚠️ Atenção: Os colaboradores cadastrados serão mantidos, mas todo o histórico permanente e registos de fotos serão apagados definitivamente.
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <!-- Alterar Credencial da Chefia no Firebase -->
+                    <div class="bg-white rounded-3xl p-8 border-2 border-edm-200 shadow-sm space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 bg-edm-100 text-edm-600 rounded-2xl flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-900">Senha da Chefia (Firebase Cloud)</h3>
+                                <p class="text-xs text-slate-500">Armazenada em <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">system_settings/admin_security</code> no Firestore.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="changeAdminPasswordInFirebase(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Senha Atual *</label>
+                                <input type="password" id="current-admin-pass-input" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold outline-none focus:border-edm-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Nova Senha de Chefia *</label>
+                                <input type="password" id="new-admin-pass-input" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold outline-none focus:border-edm-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Confirmar Nova Senha *</label>
+                                <input type="password" id="confirm-new-admin-pass-input" required minlength="4" placeholder="Repita a nova senha" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold outline-none focus:border-edm-500">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-edm-400"></i> Guardar Nova Senha no Firebase
+                            </button>
+                        </form>
                     </div>
 
-                    <button onclick="executeSystemWipeStep1()" class="py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md inline-flex items-center gap-2">
-                        <i class="fa-solid fa-trash-can"></i> Iniciar Limpeza Geral Definitiva
-                    </button>
+                    <!-- Zerar Histórico Geral -->
+                    <div class="bg-white rounded-3xl p-8 border-2 border-rose-200 shadow-sm text-center flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-2xl shadow-inner">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">Zerar & Reiniciar Histórico Geral</h3>
+                            <p class="text-xs text-slate-500 max-w-md mx-auto">
+                                Esta operação elimina permanentemente todo o histórico acumulado na base de dados. Exige confirmação da senha de chefia.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs font-semibold text-rose-800">
+                            ⚠️ Atenção: Os colaboradores cadastrados serão mantidos, mas todo o histórico permanente e registos de fotos serão apagados definitivamente.
+                        </div>
+
+                        <button onclick="executeSystemWipeStep1()" class="w-full py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-trash-can"></i> Iniciar Limpeza Geral Definitiva
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -747,7 +797,7 @@
 
             <!-- Centro: Candeeiro Neon Animado + Formulário / Histórico -->
             <div class="max-w-5xl w-full mx-auto my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10">
-                <!-- Candeeiro Neon Interativo (Estilo Vídeo) -->
+                <!-- Candeeiro Neon Interativo -->
                 <div class="lg:col-span-5 flex flex-col items-center justify-center relative select-none">
                     <div class="relative flex flex-col items-center cursor-pointer group" onclick="cycleNeonLampColor()" title="Clique para alternar a luz neon">
                         <div class="w-44 h-24 rounded-t-full lamp-shade-glow flex items-center justify-center relative z-10">
@@ -774,7 +824,7 @@
                         </div>
                         <div>
                             <h4 class="text-2xl font-extrabold text-white">Bem-vindo ao Portal do Colaborador</h4>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Insira a sua senha pessoal de 4 dígitos para ver o seu histórico, horas e turnos.</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Insira a sua senha pessoal de 4 dígitos para ver o seu histórico, horas, meios dias e faltas.</p>
                         </div>
                         <form onsubmit="verifyWorkerPortalLogin(event)" class="space-y-5 max-w-sm mx-auto">
                             <input type="password" id="worker-portal-login-pass" required maxlength="4" placeholder="••••" class="w-full px-4 py-3.5 bg-slate-950/90 border border-slate-700 rounded-2xl text-center font-mono text-2xl font-extrabold tracking-[1em] text-white focus:outline-none">
@@ -802,14 +852,15 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-3 text-center">
-                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"><span class="text-[10px] text-emerald-400 font-bold uppercase block">Horas Normais</span><div id="portal-stat-norm" class="text-lg font-extrabold text-emerald-300">0h</div></div>
-                            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30"><span class="text-[10px] text-amber-400 font-bold uppercase block">Horas Extras</span><div id="portal-stat-extra" class="text-lg font-extrabold text-amber-300">0h</div></div>
-                            <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30"><span class="text-[10px] text-rose-400 font-bold uppercase block">Atrasos</span><div id="portal-stat-delays" class="text-lg font-extrabold text-rose-300">0</div></div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"><span class="text-[10px] text-emerald-400 font-bold uppercase block">Normais</span><div id="portal-stat-norm" class="text-base font-extrabold text-emerald-300">0h</div></div>
+                            <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30"><span class="text-[10px] text-amber-400 font-bold uppercase block">Extras</span><div id="portal-stat-extra" class="text-base font-extrabold text-amber-300">0h</div></div>
+                            <div class="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/30"><span class="text-[10px] text-orange-400 font-bold uppercase block">Meio Dia</span><div id="portal-stat-halfdays" class="text-base font-extrabold text-orange-300">0</div></div>
+                            <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30"><span class="text-[10px] text-rose-400 font-bold uppercase block">Faltas</span><div id="portal-stat-absences" class="text-base font-extrabold text-rose-300">0</div></div>
                         </div>
 
                         <div>
-                            <h5 class="font-bold text-xs uppercase tracking-wider text-slate-300 mb-2">Seu Histórico de Presenças</h5>
+                            <h5 class="font-bold text-xs uppercase tracking-wider text-slate-300 mb-2">Seu Histórico Completo (Presenças, Meios Dias & Faltas)</h5>
                             <div id="portal-logs-container" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
                         </div>
                     </div>
@@ -879,22 +930,22 @@
         </div>
     </div>
 
-    <!-- MODAL DE SELEÇÃO DE REGIME -->
+    <!-- MODAL DE SELEÇÃO DE REGIME NA ENTRADA (COM BLOQUEIO POR MODALIDADE NO DIA) -->
     <div id="modal-intent" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-edm-500 relative space-y-4">
             <div class="w-16 h-16 rounded-2xl bg-edm-100 text-edm-600 flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-clock-rotate-left"></i>
             </div>
-            <h3 class="text-xl font-extrabold text-slate-900">Confirmar Modalidade de Turno</h3>
+            <h3 class="text-xl font-extrabold text-slate-900">Confirmar Modalidade de Entrada</h3>
             <p id="intent-worker-desc" class="text-xs text-slate-600">Selecione como deseja registar a sua entrada:</p>
             
             <div class="grid grid-cols-1 gap-3 pt-2">
-                <button onclick="confirmIntent('normal')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-between shadow">
-                    <span><i class="fa-solid fa-user-check mr-2"></i> Turno Normal (07:30 - 15:30)</span>
+                <button id="btn-intent-normal" onclick="confirmIntent('normal')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-between shadow">
+                    <span id="label-intent-normal"><i class="fa-solid fa-user-check mr-2"></i> Turno Normal (07:30 - 15:30)</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
-                <button onclick="confirmIntent('extra')" class="w-full py-3.5 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm flex items-center justify-between shadow">
-                    <span><i class="fa-solid fa-bolt mr-2"></i> Serviço Extraordinário / Horas Extras</span>
+                <button id="btn-intent-extra" onclick="confirmIntent('extra')" class="w-full py-3.5 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm flex items-center justify-between shadow">
+                    <span id="label-intent-extra"><i class="fa-solid fa-bolt mr-2"></i> Serviço Extraordinário / Horas Extras</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
@@ -929,7 +980,7 @@
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
             <h3 class="text-xl font-bold mb-1">Acesso Restrito à Gestão</h3>
-            <p class="text-xs text-slate-500 mb-4">Introduza a credencial de administração</p>
+            <p class="text-xs text-slate-500 mb-4">Introduza a credencial de administração (Firebase)</p>
             <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
                 <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 border rounded-xl text-center font-bold tracking-widest focus:ring-2 focus:ring-edm-500 outline-none">
                 <div class="flex gap-2">
@@ -940,8 +991,8 @@
         </div>
     </div>
 
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
-        <i class="fa-solid fa-circle-info text-edm-400 text-lg"></i>
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm max-w-md">
+        <i class="fa-solid fa-circle-info text-edm-400 text-lg shrink-0"></i>
         <span id="toast-message">Mensagem</span>
     </div>
 
@@ -969,6 +1020,7 @@
         let stateHistory = [];
         let stateAdvances = [];
         let stateNotice = null;
+        let stateAdminPassword = "alberto"; // Fallback caso o documento admin_security ainda não exista no Firestore
 
         onSnapshot(collection(db, "workers"), (snapshot) => {
             stateWorkers = snapshot.docs.map(d => d.data());
@@ -977,6 +1029,9 @@
 
         onSnapshot(collection(db, "logs"), (snapshot) => {
             stateLogs = snapshot.docs.map(d => d.data());
+            if (typeof window.runAutoCloseStaleLogs === 'function') {
+                window.runAutoCloseStaleLogs(false);
+            }
             refreshAllUI();
         });
 
@@ -999,6 +1054,11 @@
             const noticeDoc = snapshot.docs.find(d => d.id === "active_notice");
             stateNotice = noticeDoc ? noticeDoc.data() : null;
             updateNoticeBannerUI();
+
+            const securityDoc = snapshot.docs.find(d => d.id === "admin_security");
+            if (securityDoc && securityDoc.data().password) {
+                stateAdminPassword = String(securityDoc.data().password);
+            }
         });
 
         window.dbSaveWorker = async (obj) => await setDoc(doc(db, "workers", obj.id), obj);
@@ -1017,6 +1077,13 @@
             });
         };
         window.dbClearNotice = async () => await deleteDoc(doc(db, "system_settings", "active_notice"));
+
+        window.dbSaveAdminPassword = async (newPassword) => {
+            await setDoc(doc(db, "system_settings", "admin_security"), {
+                password: newPassword,
+                updatedAt: Date.now()
+            }, { merge: true });
+        };
 
         window.wipeEntireSystemDatabase = async function() {
             const collectionsToClear = ["logs", "justifications", "audit_history", "salary_advances"];
@@ -1050,6 +1117,7 @@
         window.getJustifications = () => stateJustifications;
         window.getHistory = () => stateHistory;
         window.getAdvances = () => stateAdvances;
+        window.getAdminPassword = () => stateAdminPassword;
 
         function updateNoticeBannerUI() {
             const banner = document.getElementById('terminal-notice-banner');
@@ -1073,14 +1141,19 @@
             if (typeof window.populateAdminDossierSelect === 'function') window.populateAdminDossierSelect();
             if (typeof window.renderGlobalAuditHistory === 'function') window.renderGlobalAuditHistory();
             if (typeof window.populateExportWorkerSelect === 'function') window.populateExportWorkerSelect();
+            if (authenticatedWorker && typeof window.renderWorkerPortalDashboard === 'function') {
+                window.renderWorkerPortalDashboard(authenticatedWorker);
+            }
         }
     </script>
 
     <!-- MOTOR BIOMÉTRICO & LÓGICA DO SISTEMA -->
     <script>
-        const ADMIN_SECRET = "alberto";
-        const OFFICIAL_START_MINS = 7 * 60 + 30;
-        const TOLERANCE_MINS = 10;
+        // REGRAS DE HORÁRIO E TOLERÂNCIA (15 MINUTOS NA ENTRADA E NA SAÍDA)
+        const OFFICIAL_START_MINS = 7 * 60 + 30;  // 07:30
+        const OFFICIAL_END_MINS = 15 * 60 + 30;   // 15:30
+        const TOLERANCE_MINS = 15;                // 15 minutos de tolerância na entrada (até 07:45) e na saída (15:15–15:45)
+        const DUPLICATE_SCAN_COOLDOWN_MINS = 2;   // Evita duplo clique acidental em menos de 2 min
         const FACE_MATCH_THRESHOLD = 0.50;
 
         const NEON_PALETTE = [
@@ -1102,6 +1175,7 @@
         let adminCaptureStream = null;
         let isAiModelsLoaded = false;
         let activeTerminalDate = '';
+        let isAutoClosingInProgress = false;
 
         function cycleNeonLampColor() {
             neonColorIndex = (neonColorIndex + 1) % NEON_PALETTE.length;
@@ -1110,7 +1184,203 @@
             document.documentElement.style.setProperty('--neon-glow', palette.glow);
         }
 
-        // IMPRIME APENAS O CONTEÚDO DA FICHA / RELATÓRIO (SEM O RESTO DA PÁGINA) + LOGÓTIPO 12.png
+        // UTILITÁRIOS DE DATA E DIAS ÚTEIS (SEGUNDA A SEXTA)
+        function getTodayDateString() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        }
+
+        function getCurrentMinutesOfDay() {
+            const now = new Date();
+            return now.getHours() * 60 + now.getMinutes();
+        }
+
+        function isWeekdayMonToFri(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            const day = d.getDay();
+            return day >= 1 && day <= 5; // 1 = Segunda ... 5 = Sexta
+        }
+
+        function getWorkerStartDate(worker) {
+            if (worker.createdAt && /^\d{4}-\d{2}-\d{2}$/.test(worker.createdAt)) {
+                return worker.createdAt;
+            }
+            if (worker.id && worker.id.startsWith('w_')) {
+                const ts = Number(worker.id.split('_')[1]);
+                if (!isNaN(ts) && ts > 1600000000000) {
+                    const d = new Date(ts);
+                    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+                }
+            }
+            return getTodayDateString();
+        }
+
+        function enumerateDatesBetween(startStr, endStr) {
+            const dates = [];
+            if (!startStr || !endStr || startStr > endStr) return dates;
+            let curr = new Date(startStr + 'T12:00:00');
+            const end = new Date(endStr + 'T12:00:00');
+            while (curr <= end) {
+                const y = curr.getFullYear();
+                const m = String(curr.getMonth() + 1).padStart(2, '0');
+                const d = String(curr.getDate()).padStart(2, '0');
+                dates.push(`${y}-${m}-${d}`);
+                curr.setDate(curr.getDate() + 1);
+            }
+            return dates;
+        }
+
+        // MOTOR CENTRAL DE LINHA DO TEMPO DO COLABORADOR (PRESENÇAS, MEIOS DIAS E FALTAS SEG–SEX DESDE O CADASTRO)
+        function buildWorkerAttendanceTimeline(worker, startDateLimit = null, endDateLimit = null) {
+            const today = getTodayDateString();
+            const nowMins = getCurrentMinutesOfDay();
+            const workerStart = getWorkerStartDate(worker);
+            const effectiveStart = (startDateLimit && startDateLimit > workerStart) ? startDateLimit : workerStart;
+            const effectiveEnd = (endDateLimit && endDateLimit < today) ? endDateLimit : today;
+
+            const logs = window.getLogs().filter(l => l.workerId === worker.id);
+            const justifications = window.getJustifications().filter(j => j.workerId === worker.id);
+            const timeline = [];
+
+            if (effectiveStart > effectiveEnd) return timeline;
+
+            const allDates = enumerateDatesBetween(effectiveStart, effectiveEnd);
+            for (const dateStr of allDates) {
+                const dayLogs = logs.filter(l => l.date === dateStr);
+                const dayJust = justifications.find(j => j.date === dateStr);
+                const isWeekday = isWeekdayMonToFri(dateStr);
+
+                if (dayLogs.length > 0) {
+                    dayLogs.forEach(l => {
+                        let statusType = 'present';
+                        let statusLabel = 'Pontual';
+                        if (l.autoClosedHalfDay) {
+                            statusType = 'half_day';
+                            statusLabel = l.intent === 'extra'
+                                ? 'Saída Extra Não Picada (0h)'
+                                : 'Meio Dia (4h - Saída Não Picada)';
+                        } else if (l.earlyLeaveHalfDay) {
+                            statusType = 'half_day';
+                            statusLabel = 'Meio Dia (4h - Saída Antecipada)';
+                        } else if (l.intent === 'extra') {
+                            statusType = 'extra';
+                            statusLabel = 'Horas Extras';
+                        } else if (l.delayMins > 0) {
+                            statusType = 'delay';
+                            statusLabel = `Atraso (${l.delayMins}m)`;
+                        }
+
+                        timeline.push({
+                            date: dateStr,
+                            type: statusType,
+                            statusLabel,
+                            intent: l.intent,
+                            checkIn: l.checkIn,
+                            checkOut: l.checkOut || 'Em Curso',
+                            normalHours: Number(l.normalHours || 0),
+                            extraHours: Number(l.extraHours || 0),
+                            delayMins: Number(l.delayMins || 0),
+                            capturedPhoto: l.capturedPhoto || '',
+                            autoClosedHalfDay: !!l.autoClosedHalfDay,
+                            logId: l.id
+                        });
+                    });
+                } else if (dayJust) {
+                    timeline.push({
+                        date: dateStr,
+                        type: 'justified',
+                        statusLabel: `Justificado (${dayJust.reason})`,
+                        intent: 'justificado',
+                        checkIn: '--',
+                        checkOut: '--',
+                        normalHours: 8,
+                        extraHours: 0,
+                        delayMins: 0,
+                        capturedPhoto: '',
+                        proofImage: dayJust.proofImage || ''
+                    });
+                } else if (worker.statusMode === 'vacation' || worker.statusMode === 'leave') {
+                    timeline.push({
+                        date: dateStr,
+                        type: 'leave',
+                        statusLabel: worker.statusMode === 'vacation' ? 'Férias' : 'Folga Autorizada',
+                        intent: worker.statusMode,
+                        checkIn: '--',
+                        checkOut: '--',
+                        normalHours: 0,
+                        extraHours: 0,
+                        delayMins: 0,
+                        capturedPhoto: ''
+                    });
+                } else if (isWeekday) {
+                    // Segunda a Sexta sem registo nem justificação:
+                    // Se for dia anterior a hoje OU hoje já passou das 15:45 (fim do expediente + 15m tolerância), marca FALTA.
+                    const isPastDay = dateStr < today;
+                    const isTodayAfterShift = (dateStr === today && nowMins > (OFFICIAL_END_MINS + TOLERANCE_MINS));
+                    if (isPastDay || isTodayAfterShift) {
+                        timeline.push({
+                            date: dateStr,
+                            type: 'absent',
+                            statusLabel: 'Falta Não Justificada',
+                            intent: 'falta',
+                            checkIn: '--',
+                            checkOut: '--',
+                            normalHours: 0,
+                            extraHours: 0,
+                            delayMins: 0,
+                            capturedPhoto: ''
+                        });
+                    }
+                }
+            }
+
+            return timeline.sort((a, b) => b.date.localeCompare(a.date));
+        }
+
+        // FECHO AUTOMÁTICO DE TURNOS ABERTOS DE DIAS ANTERIORES -> MARCA COMO MEIO DIA (4h)
+        window.runAutoCloseStaleLogs = async function(manualTrigger = false) {
+            if (isAutoClosingInProgress) return;
+            const today = getTodayDateString();
+            const logs = window.getLogs();
+            const workers = window.getWorkers();
+            const staleLogs = logs.filter(l => !l.checkOut && l.date < today);
+
+            if (staleLogs.length === 0) {
+                if (manualTrigger) showToast('✅ Nenhum turno aberto pendente de dias anteriores.');
+                return;
+            }
+
+            isAutoClosingInProgress = true;
+            try {
+                for (const openLog of staleLogs) {
+                    const isExtra = openLog.intent === 'extra';
+                    const updatedLog = {
+                        ...openLog,
+                        checkOut: isExtra ? 'Auto (Extra N/R)' : 'Auto (Meio Dia)',
+                        normalHours: isExtra ? '0.0' : '4.0',
+                        extraHours: '0.0',
+                        totalHours: isExtra ? '0.0' : '4.0',
+                        autoClosedHalfDay: true
+                    };
+                    await window.dbSaveLog(updatedLog);
+
+                    const w = workers.find(item => item.id === openLog.workerId);
+                    const workerName = w ? w.name : 'Colaborador';
+                    const desc = isExtra
+                        ? `Turno extra de ${openLog.date} (entrada ${openLog.checkIn}) fechado automaticamente sem saída registada (0h extras - aguardando validação da chefia).`
+                        : `Turno normal de ${openLog.date} (entrada ${openLog.checkIn}) fechado automaticamente por falta de saída e contabilizado como Meio Dia (4.0h).`;
+
+                    await window.logSystemEvent('SISTEMA', `Fecho Automático (${openLog.date}): ${workerName}`, desc, 'Relógio do Sistema', openLog.capturedPhoto || '', openLog.workerId);
+                }
+                showToast(`⚠️ ${staleLogs.length} turno(s) sem saída foram fechados automaticamente como Meio Dia (4h).`);
+            } catch (err) {
+                console.error('Erro no fecho automático:', err);
+            } finally {
+                isAutoClosingInProgress = false;
+            }
+        };
+
+        // IMPRIME APENAS O CONTEÚDO DA FICHA / RELATÓRIO + LOGÓTIPO 12.png
         function printIsolatedFiche(innerHtml, docTitle = 'Ficha MAGUÊZI,SA') {
             const printZone = document.getElementById('printable-fiche-zone');
             const prevTitle = document.title;
@@ -1181,10 +1451,12 @@
             if (expStart) expStart.value = todayStr;
             const expEnd = document.getElementById('export-end-date');
             if (expEnd) expEnd.value = todayStr;
+            const workerCreated = document.getElementById('worker-created-date');
+            if (workerCreated && !workerCreated.value) workerCreated.value = todayStr;
         }
 
         function startLiveClock() {
-            const updateClock = () => {
+            const updateClock = async () => {
                 const now = new Date();
                 const currentDayStr = getTodayDateString();
 
@@ -1193,13 +1465,18 @@
                     activeTerminalDate = currentDayStr;
                     localStorage.setItem('maguezi_last_terminal_date', currentDayStr);
 
+                    // Fecha turnos abertos de dias anteriores como Meio Dia (4h)
+                    if (typeof window.runAutoCloseStaleLogs === 'function') {
+                        await window.runAutoCloseStaleLogs(false);
+                    }
+
                     syncDateInputsToToday(currentDayStr);
                     if (typeof window.renderTerminalRecentLogs === 'function') window.renderTerminalRecentLogs();
                     if (typeof window.renderDashboard === 'function') window.renderDashboard();
 
-                    showToast(`📅 Novo dia detetado (${currentDayStr})! Painel diário renovado; histórico de ${previousDate} guardado na chefia.`);
+                    showToast(`📅 Novo dia detetado (${currentDayStr})! Turnos sem saída de ${previousDate} foram fechados como Meio Dia (4h).`);
                     if (typeof window.logSystemEvent === 'function') {
-                        window.logSystemEvent('SISTEMA', 'Viragem de Dia Automática', `Período de ${previousDate} encerrado e arquivado. Novo turno diário iniciado em ${currentDayStr}.`, 'Relógio do Sistema');
+                        window.logSystemEvent('SISTEMA', 'Viragem de Dia Automática', `Período de ${previousDate} encerrado. Turnos sem saída convertidos em Meio Dia (4h). Novo turno em ${currentDayStr}.`, 'Relógio do Sistema');
                     }
                 }
 
@@ -1212,16 +1489,11 @@
             setInterval(updateClock, 1000);
         }
 
-        function getTodayDateString() {
-            const now = new Date();
-            return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-        }
-
         function showToast(msg) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-message').textContent = msg;
             toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 4500);
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 5000);
         }
 
         async function startTerminalCamera() {
@@ -1283,10 +1555,10 @@
             showToast('Sessão encerrada.');
         }
 
-        function renderWorkerPortalDashboard(w) {
+        window.renderWorkerPortalDashboard = function(w) {
             document.getElementById('portal-worker-photo').src = w.photo;
             document.getElementById('portal-worker-name').textContent = w.name;
-            document.getElementById('portal-worker-role').textContent = w.role;
+            document.getElementById('portal-worker-role').textContent = `${w.role} • Cadastro: ${getWorkerStartDate(w)}`;
             
             const badge = document.getElementById('portal-worker-status-badge');
             if (w.statusMode === 'vacation') {
@@ -1300,44 +1572,53 @@
                 badge.textContent = 'Ativo (Em Turno)';
             }
 
-            const logs = window.getLogs().filter(l => l.workerId === w.id).sort((a, b) => b.date.localeCompare(a.date));
-            let totalNorm = 0, totalExtra = 0, delaysCount = 0;
-            logs.forEach(l => {
-                totalNorm += Number(l.normalHours || 0);
-                totalExtra += Number(l.extraHours || 0);
-                if (l.delayMins > 0) delaysCount++;
+            const timeline = buildWorkerAttendanceTimeline(w);
+            let totalNorm = 0, totalExtra = 0, halfDaysCount = 0, absencesCount = 0;
+            timeline.forEach(item => {
+                totalNorm += Number(item.normalHours || 0);
+                totalExtra += Number(item.extraHours || 0);
+                if (item.type === 'half_day') halfDaysCount++;
+                if (item.type === 'absent') absencesCount++;
             });
 
             document.getElementById('portal-stat-norm').textContent = totalNorm.toFixed(1) + 'h';
             document.getElementById('portal-stat-extra').textContent = totalExtra.toFixed(1) + 'h';
-            document.getElementById('portal-stat-delays').textContent = `${delaysCount} Atrasos`;
+            document.getElementById('portal-stat-halfdays').textContent = halfDaysCount;
+            document.getElementById('portal-stat-absences').textContent = absencesCount;
 
             const container = document.getElementById('portal-logs-container');
-            container.innerHTML = logs.map(l => `
-                <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex justify-between items-center text-xs text-slate-300">
-                    <div class="flex items-center gap-3">
-                        ${l.capturedPhoto ? `<img src="${l.capturedPhoto}" class="w-9 h-9 rounded-full object-cover border border-slate-700 cursor-pointer" onclick="openZoomImage(this.src)" title="Ver foto da portaria">` : ''}
-                        <div>
-                            <p class="font-bold text-white">${l.date} • <span style="color: var(--neon-color);">${l.intent === 'extra' ? 'Horas Extras' : 'Turno Normal'}</span></p>
-                            <p class="text-[11px] text-slate-400 font-mono">Entrada: ${l.checkIn} | Saída: ${l.checkOut || 'Em Curso'}</p>
+            container.innerHTML = timeline.map(item => {
+                let badgeStyle = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                if (item.type === 'absent') badgeStyle = 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
+                else if (item.type === 'half_day' || item.type === 'delay') badgeStyle = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                else if (item.type === 'justified') badgeStyle = 'bg-blue-500/20 text-blue-300 border border-blue-500/30';
+
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex justify-between items-center text-xs text-slate-300">
+                        <div class="flex items-center gap-3">
+                            ${item.capturedPhoto ? `<img src="${item.capturedPhoto}" class="w-9 h-9 rounded-full object-cover border border-slate-700 cursor-pointer" onclick="openZoomImage(this.src)" title="Ver foto da portaria">` : ''}
+                            <div>
+                                <p class="font-bold text-white">${item.date} • <span style="color: var(--neon-color);">${item.intent === 'extra' ? 'Horas Extras' : (item.intent === 'falta' ? 'Dia Útil Sem Registo' : 'Turno Normal')}</span></p>
+                                <p class="text-[11px] text-slate-400 font-mono">Entrada: ${item.checkIn} | Saída: ${item.checkOut}</p>
+                            </div>
                         </div>
+                        <span class="px-2.5 py-1 rounded-lg font-bold ${badgeStyle}">
+                            ${item.statusLabel}
+                        </span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg font-bold ${l.delayMins > 0 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}">
-                        ${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}
-                    </span>
-                </div>
-            `).join('') || '<p class="text-xs text-slate-400 text-center py-4">Nenhum registo de picagem encontrado.</p>';
-        }
+                `;
+            }).join('') || '<p class="text-xs text-slate-400 text-center py-4">Nenhum registo encontrado desde a data de cadastro.</p>';
+        };
 
         window.printWorkerPortalPDF = function() {
             if (!authenticatedWorker) return;
             const w = authenticatedWorker;
-            const logs = window.getLogs().filter(l => l.workerId === w.id).sort((a, b) => b.date.localeCompare(a.date));
+            const timeline = buildWorkerAttendanceTimeline(w);
 
             const html = `
                 <div style="margin-bottom: 16px;">
                     <h3 style="margin: 0; font-size: 16px;">Colaborador: ${w.name}</h3>
-                    <p style="margin: 4px 0 0; font-size: 12px; color: #475569;"><strong>Cargo:</strong> ${w.role}</p>
+                    <p style="margin: 4px 0 0; font-size: 12px; color: #475569;"><strong>Cargo:</strong> ${w.role} | <strong>Data de Cadastro:</strong> ${getWorkerStartDate(w)}</p>
                 </div>
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                     <thead>
@@ -1346,17 +1627,17 @@
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Regime</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Entrada</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Saída</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Ocorrência / Estado</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${logs.map(l => `
+                        ${timeline.map(item => `
                             <tr>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.date}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkOut || 'Em Curso'}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.date}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.intent}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkIn}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkOut}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.statusLabel}</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -1524,34 +1805,89 @@
             evaluateWorkerClockIn(worker, 'PIN (Plano B)', worker.photo);
         }
 
-        function evaluateWorkerClockIn(worker, method, capturedPhoto) {
+        // REGRAS DE ENTRADA, SAÍDA E LIMITES DIÁRIOS POR MODALIDADE
+        async function evaluateWorkerClockIn(worker, method, capturedPhoto) {
             if (worker.statusMode === 'vacation') { showToast(`⚠️ ${worker.name} está em Férias!`); return; }
             if (worker.statusMode === 'leave') { showToast(`⚠️ ${worker.name} está em Folga!`); return; }
+
+            // Garante que turnos esquecidos de dias anteriores sejam fechados antes de avaliar hoje
+            await window.runAutoCloseStaleLogs(false);
 
             const today = getTodayDateString();
             const logs = window.getLogs();
             const activeLog = logs.find(l => l.workerId === worker.id && l.date === today && !l.checkOut);
 
             if (activeLog) {
-                processAttendanceRecord(worker, method, 'saida', activeLog.intent, capturedPhoto);
-            } else {
-                const alreadyWorkedToday = logs.some(l => l.workerId === worker.id && l.date === today && l.checkOut);
-                if (alreadyWorkedToday) {
-                    processAttendanceRecord(worker, method, 'entrada', 'extra', capturedPhoto);
-                } else {
-                    pendingWorkerToProcess = { worker, method, capturedPhoto };
-                    document.getElementById('intent-worker-desc').textContent = `Olá ${worker.name}, selecione a modalidade para hoje (${today}):`;
-                    document.getElementById('modal-intent').classList.remove('hidden');
+                // Evita picagem de saída acidental logo após entrar (< 2 min)
+                const [ih, im] = activeLog.checkIn.split(':').map(Number);
+                const nowMins = getCurrentMinutesOfDay();
+                if ((nowMins - (ih * 60 + im)) < DUPLICATE_SCAN_COOLDOWN_MINS) {
+                    showToast(`⏳ Entrada registada agora mesmo às ${activeLog.checkIn}. Aguarde antes de picar a saída.`);
+                    return;
                 }
+                processAttendanceRecord(worker, method, 'saida', activeLog.intent, capturedPhoto);
+                return;
             }
+
+            // Verifica se já concluiu/fechou Turno Normal e/ou Horas Extras hoje
+            const normalDoneToday = logs.some(l => l.workerId === worker.id && l.date === today && l.intent === 'normal' && l.checkOut);
+            const extraDoneToday = logs.some(l => l.workerId === worker.id && l.date === today && l.intent === 'extra' && l.checkOut);
+
+            if (normalDoneToday && extraDoneToday) {
+                showToast(`🚫 ${worker.name}, o seu dia já está encerrado (Turno Normal e Horas Extras já concluídos hoje). Volte no dia seguinte!`);
+                speakHumanVoice(`Registo negado, ${worker.name}. O seu dia já está fechado. Volte amanhã.`, worker.gender);
+                await window.logSystemEvent('SISTEMA', `Bloqueio de Limite Diário: ${worker.name}`, `Tentativa de nova entrada em ${today} após encerrar Normal e Extra.`, worker.name, capturedPhoto, worker.id);
+                return;
+            }
+
+            // Sempre apresenta a escolha de modalidade na entrada (Normal vs Extras), sinalizando se alguma já foi fechada hoje
+            pendingWorkerToProcess = { worker, method, capturedPhoto, normalDoneToday, extraDoneToday };
+            document.getElementById('intent-worker-desc').textContent = `Olá ${worker.name}, selecione a modalidade de entrada para hoje (${today}):`;
+
+            const btnNormal = document.getElementById('btn-intent-normal');
+            const lblNormal = document.getElementById('label-intent-normal');
+            if (normalDoneToday) {
+                btnNormal.className = 'w-full py-3.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm flex items-center justify-between cursor-not-allowed';
+                lblNormal.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> Turno Normal (Já Encerrado Hoje)`;
+            } else {
+                btnNormal.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-between shadow';
+                lblNormal.innerHTML = `<i class="fa-solid fa-user-check mr-2"></i> Turno Normal (07:30 - 15:30)`;
+            }
+
+            const btnExtra = document.getElementById('btn-intent-extra');
+            const lblExtra = document.getElementById('label-intent-extra');
+            if (extraDoneToday) {
+                btnExtra.className = 'w-full py-3.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm flex items-center justify-between cursor-not-allowed';
+                lblExtra.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> Horas Extras (Já Encerrado Hoje)`;
+            } else {
+                btnExtra.className = 'w-full py-3.5 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm flex items-center justify-between shadow';
+                lblExtra.innerHTML = `<i class="fa-solid fa-bolt mr-2"></i> Serviço Extraordinário / Horas Extras`;
+            }
+
+            document.getElementById('modal-intent').classList.remove('hidden');
         }
 
-        function confirmIntent(intentType) {
-            document.getElementById('modal-intent').classList.add('hidden');
-            if (pendingWorkerToProcess) {
-                processAttendanceRecord(pendingWorkerToProcess.worker, pendingWorkerToProcess.method, 'entrada', intentType, pendingWorkerToProcess.capturedPhoto);
-                pendingWorkerToProcess = null;
+        async function confirmIntent(intentType) {
+            if (!pendingWorkerToProcess) return;
+            const { worker, method, capturedPhoto, normalDoneToday, extraDoneToday } = pendingWorkerToProcess;
+
+            if (intentType === 'normal' && normalDoneToday) {
+                showToast(`🚫 Turno Normal já concluído e fechado hoje para ${worker.name}. Volte no dia seguinte!`);
+                speakHumanVoice(`Turno normal já encerrado hoje. Volte no dia seguinte.`, worker.gender);
+                await window.logSystemEvent('SISTEMA', `Entrada Normal Negada: ${worker.name}`, `Tentativa de segunda entrada no turno normal no mesmo dia.`, worker.name, capturedPhoto, worker.id);
+                return;
             }
+
+            if (intentType === 'extra' && extraDoneToday) {
+                showToast(`🚫 Turno de Horas Extras já concluído e fechado hoje para ${worker.name}. Volte no dia seguinte!`);
+                speakHumanVoice(`Horas extras já encerradas hoje. Volte no dia seguinte.`, worker.gender);
+                await window.logSystemEvent('SISTEMA', `Entrada Extra Negada: ${worker.name}`, `Tentativa de segunda entrada em horas extras no mesmo dia.`, worker.name, capturedPhoto, worker.id);
+                return;
+            }
+
+            document.getElementById('modal-intent').classList.add('hidden');
+            pendingWorkerToProcess = null;
+            processAttendanceRecord(worker, method, 'entrada', intentType, capturedPhoto);
         }
 
         function closeIntentModal() { document.getElementById('modal-intent').classList.add('hidden'); pendingWorkerToProcess = null; }
@@ -1565,25 +1901,33 @@
             if (actionType === 'saida') {
                 let activeLog = logs.find(l => l.workerId === worker.id && l.date === today && !l.checkOut);
                 if (activeLog) {
-                    const updatedLog = { ...activeLog, checkOut: timeStr };
-                    const calc = calculateSessionHours(updatedLog.checkIn, timeStr, today, updatedLog.intent);
-                    updatedLog.normalHours = calc.normal.toFixed(1);
-                    updatedLog.extraHours = calc.extra.toFixed(1);
-                    updatedLog.totalHours = calc.total.toFixed(1);
+                    const calc = calculateSessionHours(activeLog.checkIn, timeStr, today, activeLog.intent);
+                    const updatedLog = {
+                        ...activeLog,
+                        checkOut: timeStr,
+                        normalHours: calc.normal.toFixed(1),
+                        extraHours: calc.extra.toFixed(1),
+                        totalHours: calc.total.toFixed(1),
+                        earlyLeaveHalfDay: calc.earlyLeaveHalfDay || false
+                    };
 
                     await window.dbSaveLog(updatedLog);
-                    await window.logSystemEvent('PONTO', `Saída (${today}): ${worker.name}`, `Saída às ${timeStr} via ${method}.`, worker.name, capturedPhoto, worker.id);
-                    showWelcomeModal(worker, 'SAIDA', timeStr, method, `Dia ${today} • Duração: ${calc.total.toFixed(1)}h`);
+                    const exitLabel = calc.earlyLeaveHalfDay
+                        ? `Dia ${today} • Saída antecipada (${calc.total.toFixed(1)}h → registado como Meio Dia 4.0h)`
+                        : `Dia ${today} • Duração: ${calc.total.toFixed(1)}h`;
+
+                    await window.logSystemEvent('PONTO', `Saída (${today}): ${worker.name}`, `Saída às ${timeStr} via ${method}. ${exitLabel}`, worker.name, capturedPhoto, worker.id);
+                    showWelcomeModal(worker, 'SAIDA', timeStr, method, exitLabel);
                     speakHumanVoice(`Até logo, ${worker.name}.`, worker.gender);
                 }
             } else {
+                // Tolerância de 15 minutos na entrada (07:30 até 07:45 sem atraso)
                 let billableDelayMins = 0;
                 if (intentType === 'normal') {
                     const [h, m] = timeStr.split(':').map(Number);
                     const mins = h * 60 + m;
-                    if (mins > OFFICIAL_START_MINS) {
-                        const raw = mins - OFFICIAL_START_MINS;
-                        if (raw > TOLERANCE_MINS) billableDelayMins = raw - TOLERANCE_MINS;
+                    if (mins > (OFFICIAL_START_MINS + TOLERANCE_MINS)) {
+                        billableDelayMins = mins - OFFICIAL_START_MINS;
                     }
                 }
 
@@ -1600,26 +1944,51 @@
                 };
 
                 await window.dbSaveLog(newLog);
-                const infoText = billableDelayMins > 0 ? `⚠️ Dia ${today} • Atraso de ${billableDelayMins} min` : `🟢 Dia ${today} • Entrada Pontual`;
-                await window.logSystemEvent('PONTO', `Entrada (${today}): ${worker.name}`, `Entrada às ${timeStr} via ${method}.`, worker.name, capturedPhoto, worker.id);
+                const infoText = intentType === 'extra'
+                    ? `🟠 Dia ${today} • Entrada em Horas Extras`
+                    : (billableDelayMins > 0 ? `⚠️ Dia ${today} • Atraso de ${billableDelayMins} min (após 15m tolerância)` : `🟢 Dia ${today} • Entrada Pontual (Tolerância 15m)`);
+
+                await window.logSystemEvent('PONTO', `Entrada (${today}): ${worker.name}`, `Entrada (${intentType}) às ${timeStr} via ${method}.`, worker.name, capturedPhoto, worker.id);
                 showWelcomeModal(worker, 'ENTRADA', timeStr, method, infoText);
                 speakHumanVoice(`Bem-vindo, ${worker.name}.`, worker.gender);
             }
         }
 
+        // CÁLCULO DE HORAS COM TOLERÂNCIA DE 15 MINUTOS NA SAÍDA (15:15–15:45)
         function calculateSessionHours(inStr, outStr, dateStr, intent) {
-            if (!inStr || !outStr) return { normal: 0, extra: 0, total: 0 };
+            if (!inStr || !outStr) return { normal: 0, extra: 0, total: 0, earlyLeaveHalfDay: false };
             const [ih, im] = inStr.split(':').map(Number);
             const [oh, om] = outStr.split(':').map(Number);
-            const totalMins = (oh * 60 + om) - (ih * 60 + im);
-            const totalHours = Math.max(0, totalMins / 60);
+            const inMins = ih * 60 + im;
+            const outMins = oh * 60 + om;
+            const totalMins = Math.max(0, outMins - inMins);
+            const totalHours = totalMins / 60;
             const dayOfWeek = new Date(dateStr + 'T12:00:00').getDay();
             const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
 
-            let normal = 0, extra = 0;
-            if (intent === 'extra' || isWeekend) extra = totalHours;
-            else { normal = Math.min(8, totalHours); extra = Math.max(0, totalHours - 8); }
-            return { normal, extra, total: totalHours };
+            let normal = 0, extra = 0, earlyLeaveHalfDay = false;
+            if (intent === 'extra' || isWeekend) {
+                extra = totalHours;
+            } else {
+                // Janela de tolerância na saída: 15:15 (915 min) até 15:45 (945 min)
+                if (outMins >= (OFFICIAL_END_MINS - TOLERANCE_MINS) && outMins <= (OFFICIAL_END_MINS + TOLERANCE_MINS)) {
+                    normal = 8;
+                    extra = 0;
+                } else if (outMins < (OFFICIAL_END_MINS - TOLERANCE_MINS)) {
+                    // Saiu antes de 15:15: se trabalhou <= 4.5h, marca Meio Dia (4h)
+                    if (totalHours <= 4.5) {
+                        normal = 4;
+                        earlyLeaveHalfDay = true;
+                    } else {
+                        normal = Number(totalHours.toFixed(1));
+                    }
+                } else {
+                    // Saiu depois de 15:45
+                    normal = 8;
+                    extra = Math.max(0, (outMins - (OFFICIAL_END_MINS + TOLERANCE_MINS)) / 60);
+                }
+            }
+            return { normal, extra, total: totalHours, earlyLeaveHalfDay };
         }
 
         function showWelcomeModal(worker, action, time, method, info) {
@@ -1652,11 +2021,12 @@
 
             container.innerHTML = logs.map(l => {
                 const w = workers.find(item => item.id === l.workerId) || { name: 'Colaborador', photo: '' };
+                const regimeTag = l.intent === 'extra' ? 'Extra' : 'Normal';
                 return `
                     <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border">
                         ${l.capturedPhoto ? `<img src="${l.capturedPhoto}" class="w-10 h-10 rounded-full object-cover cursor-pointer border" onclick="openZoomImage(this.src)" title="Ver foto">` : `<img src="${w.photo}" class="w-10 h-10 rounded-full object-cover">`}
                         <div class="min-w-0 flex-grow">
-                            <p class="font-bold text-sm truncate">${w.name}</p>
+                            <p class="font-bold text-sm truncate">${w.name} <span class="text-[10px] px-1.5 py-0.5 rounded bg-edm-100 text-edm-700">${regimeTag}</span></p>
                             <p class="text-xs text-emerald-700 font-semibold">${l.checkIn} ${l.checkOut ? '→ '+l.checkOut : '(Em Turno)'}</p>
                         </div>
                     </div>
@@ -1673,12 +2043,40 @@
 
         function verifyAdminLogin(e) {
             e.preventDefault();
-            if (document.getElementById('admin-password-input').value.trim() === ADMIN_SECRET) {
+            const typed = document.getElementById('admin-password-input').value.trim();
+            if (typed === window.getAdminPassword()) {
                 isAdminAuthenticated = true;
                 closeAdminLoginModal();
                 switchToAdminView();
-                showToast('Bem-vindo, Alberto!');
-            } else { showToast('Credencial incorreta.'); }
+                showToast('Bem-vindo à Gestão Corporativa!');
+            } else { showToast('❌ Credencial incorreta.'); }
+        }
+
+        async function changeAdminPasswordInFirebase(e) {
+            e.preventDefault();
+            if (!isAdminAuthenticated) { showToast('🚫 Acesso negado.'); return; }
+            const currentPass = document.getElementById('current-admin-pass-input').value.trim();
+            const newPass = document.getElementById('new-admin-pass-input').value.trim();
+            const confirmPass = document.getElementById('confirm-new-admin-pass-input').value.trim();
+
+            if (currentPass !== window.getAdminPassword()) {
+                showToast('❌ A senha atual está incorreta.');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('❌ A nova senha e a confirmação não coincidem.');
+                return;
+            }
+
+            try {
+                await window.dbSaveAdminPassword(newPass);
+                await window.logSystemEvent('SISTEMA', 'Alteração de Senha da Chefia', 'A credencial de acesso à chefia foi atualizada no Firebase Firestore.', 'Alberto');
+                e.target.reset();
+                showToast('✅ Nova senha guardada com sucesso no Firebase!');
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao guardar senha no Firebase.');
+            }
         }
 
         function switchToAdminView() {
@@ -1726,37 +2124,85 @@
             totalEl.textContent = workers.length;
             const presentIds = new Set(logs.map(l => l.workerId));
             document.getElementById('stat-present-today').textContent = presentIds.size;
-            document.getElementById('stat-absent-today').textContent = Math.max(0, workers.length - presentIds.size);
-            document.getElementById('stat-avg-score').textContent = (workers.length > 0 ? Math.round((presentIds.size / workers.length) * 100) : 0) + '%';
-            
-            document.getElementById('dashboard-logs-table').innerHTML = workers.map(w => {
+
+            let absentCount = 0;
+            const rowsHtml = workers.map(w => {
                 const wLogs = logs.filter(l => l.workerId === w.id);
+                const wTimeline = buildWorkerAttendanceTimeline(w, dateVal, dateVal);
+                const startDate = getWorkerStartDate(w);
+
+                let statusBadge = '';
+                if (dateVal < startDate) {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500">Ainda não cadastrado</span>';
+                } else if (wLogs.some(l => l.autoClosedHalfDay)) {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Meio Dia (Saída N/R)</span>';
+                } else if (wLogs.length > 0) {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Presente</span>';
+                } else if (wTimeline.some(t => t.type === 'justified')) {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Justificado</span>';
+                } else if (wTimeline.some(t => t.type === 'absent')) {
+                    absentCount++;
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Falta (Seg–Sex)</span>';
+                } else {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Aguardando / Fim-de-Semana</span>';
+                }
+
                 return `
                     <tr>
                         <td class="p-3 font-bold flex items-center gap-2">
                             <img src="${w.photo}" class="w-8 h-8 rounded-full object-cover border cursor-pointer" onclick="openZoomImage(this.src)">
                             <span>${w.name}</span>
                         </td>
-                        <td class="p-3">${wLogs.length > 0 ? 'Presente' : 'Ausente'}</td>
+                        <td class="p-3">${statusBadge}</td>
                         <td class="p-3 text-xs font-mono">${wLogs.map(l => `${l.checkIn}→${l.checkOut || 'Em Curso'}`).join('<br>') || '--'}</td>
                         <td class="p-3 font-mono">${wLogs.reduce((a,b)=>a+Number(b.normalHours||0),0).toFixed(1)}h</td>
                         <td class="p-3 font-mono text-edm-600">${wLogs.reduce((a,b)=>a+Number(b.extraHours||0),0).toFixed(1)}h</td>
-                        <td class="p-3">${w.statusMode}</td>
+                        <td class="p-3 text-xs text-slate-500">Início: ${startDate} • ${w.statusMode}</td>
                     </tr>
                 `;
-            }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Nenhum colaborador.</td></tr>';
+            }).join('');
+
+            document.getElementById('stat-absent-today').textContent = absentCount;
+            document.getElementById('stat-avg-score').textContent = (workers.length > 0 ? Math.round((presentIds.size / workers.length) * 100) : 0) + '%';
+            document.getElementById('dashboard-logs-table').innerHTML = rowsHtml || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Nenhum colaborador.</td></tr>';
         };
 
         window.renderChartsAnalytics = function() {
             const barsContainer = document.getElementById('chart-bars-container');
             if (!barsContainer) return;
+
+            const workers = window.getWorkers();
+            let totalPresent = 0, totalExtra = 0, totalAbsent = 0;
+            workers.forEach(w => {
+                const tl = buildWorkerAttendanceTimeline(w);
+                tl.forEach(item => {
+                    if (item.type === 'present' || item.type === 'delay' || item.type === 'half_day') totalPresent++;
+                    else if (item.type === 'extra') totalExtra++;
+                    else if (item.type === 'absent') totalAbsent++;
+                });
+            });
+
+            const grandTotal = totalPresent + totalExtra + totalAbsent;
+            const pctPontual = grandTotal > 0 ? Math.round((totalPresent / grandTotal) * 100) : 0;
+            const pctExtra = grandTotal > 0 ? Math.round((totalExtra / grandTotal) * 100) : 0;
+            const pctFalta = grandTotal > 0 ? Math.max(0, 100 - pctPontual - pctExtra) : 0;
+
+            document.getElementById('chart-donut-percent').textContent = pctPontual + '%';
+            document.getElementById('stat-c-pontual').textContent = pctPontual + '%';
+            document.getElementById('stat-c-extra').textContent = pctExtra + '%';
+            document.getElementById('stat-c-falta').textContent = pctFalta + '%';
+
+            const donut = document.getElementById('chart-donut-circle');
+            if (donut && grandTotal > 0) {
+                donut.style.background = `conic-gradient(#10B981 0% ${pctPontual}%, #F97316 ${pctPontual}% ${pctPontual + pctExtra}%, #EF4444 ${pctPontual + pctExtra}% 100%)`;
+            }
+
             barsContainer.innerHTML = ['Seg','Ter','Qua','Qui','Sex'].map((d, i) => `
                 <div class="flex-grow flex flex-col items-center justify-end h-full gap-2">
                     <div class="w-full bg-gradient-to-t from-edm-600 to-edm-400 rounded-t-xl" style="height: ${[65,85,95,75,90][i]}%;"></div>
                     <span class="text-[10px] text-slate-400">${d}</span>
                 </div>
             `).join('');
-            document.getElementById('chart-donut-percent').textContent = '85%';
         };
 
         async function saveWorker(e) {
@@ -1764,6 +2210,7 @@
             const id = document.getElementById('edit-worker-id').value;
             const name = document.getElementById('worker-name').value.trim();
             const role = document.getElementById('worker-role').value.trim();
+            const createdAt = document.getElementById('worker-created-date').value || getTodayDateString();
             const gender = document.getElementById('worker-gender').value;
             const pin = document.getElementById('worker-pin').value.trim();
             const portalPass = document.getElementById('worker-portal-pass').value.trim();
@@ -1774,13 +2221,13 @@
             const existing = workers.find(w => w.id === id);
             const workerObj = {
                 id: id || 'w_' + Date.now(),
-                name, role, gender, pin, portalPass, salary, statusMode,
+                name, role, createdAt, gender, pin, portalPass, salary, statusMode,
                 photo: currentPhotoBase64 || (existing ? existing.photo : `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=F26522&color=fff&size=256`),
                 faceDescriptor: currentFaceDescriptor || (existing ? existing.faceDescriptor : null)
             };
 
             await window.dbSaveWorker(workerObj);
-            await window.logSystemEvent('RH', `Cadastro: ${name}`, `Ficha guardada com senha portal.`, 'Alberto', workerObj.photo, workerObj.id);
+            await window.logSystemEvent('RH', `Cadastro: ${name}`, `Ficha guardada (início de contagem em ${createdAt}).`, 'Alberto', workerObj.photo, workerObj.id);
             resetWorkerForm();
             showToast('Colaborador guardado com sucesso!');
         }
@@ -1791,6 +2238,7 @@
             document.getElementById('edit-worker-id').value = w.id;
             document.getElementById('worker-name').value = w.name;
             document.getElementById('worker-role').value = w.role;
+            document.getElementById('worker-created-date').value = getWorkerStartDate(w);
             document.getElementById('worker-gender').value = w.gender || 'male';
             document.getElementById('worker-pin').value = w.pin || '';
             document.getElementById('worker-portal-pass').value = w.portalPass || '';
@@ -1808,6 +2256,7 @@
             document.getElementById('edit-worker-id').value = '';
             document.getElementById('worker-name').value = '';
             document.getElementById('worker-role').value = '';
+            document.getElementById('worker-created-date').value = getTodayDateString();
             document.getElementById('worker-pin').value = '';
             document.getElementById('worker-portal-pass').value = '';
             document.getElementById('worker-salary').value = '';
@@ -1834,7 +2283,7 @@
                     <div class="flex items-center gap-3">
                         <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover cursor-pointer border" onclick="openZoomImage(this.src)">
                         <div>
-                            <p class="font-bold text-sm">${w.name}</p>
+                            <p class="font-bold text-sm">${w.name} <span class="text-[10px] text-slate-400 font-normal">• Cadastro: ${getWorkerStartDate(w)}</span></p>
                             <p class="text-xs text-slate-500">${w.role} • PIN: ${w.pin} | Senha Portal: <span class="font-mono text-edm-600 font-bold">${w.portalPass || '----'}</span></p>
                         </div>
                     </div>
@@ -1855,6 +2304,7 @@
                         <tr style="background: #f1f5f9;">
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Nome</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Cargo</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Data Cadastro</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Salário Base</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
                         </tr>
@@ -1864,6 +2314,7 @@
                             <tr>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${w.name}</td>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${w.role}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${getWorkerStartDate(w)}</td>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${Number(w.salary || 0).toLocaleString('pt-PT')} MT</td>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${w.statusMode}</td>
                             </tr>
@@ -1889,45 +2340,57 @@
             const summaryContainer = document.getElementById('worker-performance-summary');
             if (!grid || !workerId) return;
 
+            const worker = window.getWorkers().find(w => w.id === workerId);
+            if (!worker) return;
+
             const [year, month] = monthVal.split('-').map(Number);
             const daysInMonth = new Date(year, month, 0).getDate();
             const firstDayIndex = new Date(year, month - 1, 1).getDay();
 
-            const logs = window.getLogs().filter(l => l.workerId === workerId && l.date.startsWith(monthVal));
-            const justifications = window.getJustifications().filter(j => j.workerId === workerId && j.date.startsWith(monthVal));
+            const monthStart = `${year}-${String(month).padStart(2,'0')}-01`;
+            const monthEnd = `${year}-${String(month).padStart(2,'0')}-${String(daysInMonth).padStart(2,'0')}`;
+            const timeline = buildWorkerAttendanceTimeline(worker, monthStart, monthEnd);
 
             let html = '';
             for (let i = 0; i < firstDayIndex; i++) {
                 html += `<div class="h-24 rounded-2xl bg-slate-100/50 border border-transparent"></div>`;
             }
 
-            let daysWorked = 0, totalExtrasCount = 0, delaysCount = 0;
+            let daysWorked = 0, totalExtrasCount = 0, halfDaysCount = 0, absencesCount = 0;
 
             for (let day = 1; day <= daysInMonth; day++) {
                 const dayStr = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-                const dayLog = logs.find(l => l.date === dayStr);
-                const dayJust = justifications.find(j => j.date === dayStr);
+                const dayEntries = timeline.filter(t => t.date === dayStr);
+                const primaryEntry = dayEntries[0];
 
                 let bgClass = 'bg-white border-slate-200 hover:border-edm-500';
                 let badgeHtml = '';
 
-                if (dayLog) {
-                    if (dayLog.delayMins > 0) {
+                if (primaryEntry) {
+                    if (primaryEntry.type === 'absent') {
+                        bgClass = 'bg-rose-50 border-rose-300 text-rose-900';
+                        badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-600 text-white">Falta</span>`;
+                        absencesCount++;
+                    } else if (primaryEntry.type === 'half_day') {
                         bgClass = 'bg-amber-50 border-amber-300 text-amber-900';
-                        badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-200 text-amber-800">Atraso (${dayLog.delayMins}m)</span>`;
-                        delaysCount++;
-                    } else if (dayLog.intent === 'extra') {
+                        badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500 text-white">Meio Dia</span>`;
+                        halfDaysCount++;
+                    } else if (primaryEntry.type === 'delay') {
+                        bgClass = 'bg-amber-50 border-amber-300 text-amber-900';
+                        badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-200 text-amber-800">Atraso (${primaryEntry.delayMins}m)</span>`;
+                        daysWorked++;
+                    } else if (primaryEntry.type === 'extra') {
                         bgClass = 'bg-orange-50 border-edm-300 text-edm-900';
                         badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-edm-500 text-white">Extra</span>`;
                         totalExtrasCount++;
+                    } else if (primaryEntry.type === 'justified') {
+                        bgClass = 'bg-blue-50 border-blue-200 text-blue-900';
+                        badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-500 text-white">Justificado</span>`;
                     } else {
                         bgClass = 'bg-emerald-50 border-emerald-300 text-emerald-900';
                         badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500 text-white">Pontual</span>`;
                         daysWorked++;
                     }
-                } else if (dayJust) {
-                    bgClass = 'bg-blue-50 border-blue-200 text-blue-900';
-                    badgeHtml = `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-500 text-white">Justificado</span>`;
                 }
 
                 html += `
@@ -1937,9 +2400,9 @@
                             ${badgeHtml}
                         </div>
                         <div class="flex items-center gap-2">
-                            ${dayLog && dayLog.capturedPhoto ? `<img src="${dayLog.capturedPhoto}" class="w-6 h-6 rounded-full object-cover border cursor-pointer" onclick="openZoomImage(this.src)" title="Foto da portaria">` : ''}
-                            <div class="text-[10px] truncate text-slate-500 font-medium">
-                                ${dayLog ? dayLog.checkIn + ' → ' + (dayLog.checkOut || 'Em Curso') : 'Sem registo'}
+                            ${primaryEntry && primaryEntry.capturedPhoto ? `<img src="${primaryEntry.capturedPhoto}" class="w-6 h-6 rounded-full object-cover border cursor-pointer" onclick="openZoomImage(this.src)" title="Foto da portaria">` : ''}
+                            <div class="text-[10px] truncate text-slate-600 font-medium">
+                                ${primaryEntry ? (primaryEntry.type === 'absent' ? 'Sem picagem (Seg–Sex)' : primaryEntry.checkIn + ' → ' + primaryEntry.checkOut) : 'Sem expediente'}
                             </div>
                         </div>
                     </div>
@@ -1949,9 +2412,10 @@
             grid.innerHTML = html;
             if (summaryContainer) {
                 summaryContainer.innerHTML = `
-                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><span class="text-[10px] text-emerald-700 font-bold uppercase block">Dias Presentes</span><div class="text-lg font-extrabold text-emerald-800">${daysWorked}</div></div>
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><span class="text-[10px] text-emerald-700 font-bold uppercase block">Dias Completos</span><div class="text-lg font-extrabold text-emerald-800">${daysWorked}</div></div>
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center"><span class="text-[10px] text-amber-700 font-bold uppercase block">Meios Dias (4h)</span><div class="text-lg font-extrabold text-amber-700">${halfDaysCount}</div></div>
                     <div class="p-3 rounded-2xl bg-edm-50 border border-edm-200 text-center"><span class="text-[10px] text-edm-700 font-bold uppercase block">Turnos Extras</span><div class="text-lg font-extrabold text-edm-600">${totalExtrasCount}</div></div>
-                    <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center"><span class="text-[10px] text-rose-700 font-bold uppercase block">Atrasos Registados</span><div class="text-lg font-extrabold text-rose-600">${delaysCount}</div></div>
+                    <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center"><span class="text-[10px] text-rose-700 font-bold uppercase block">Faltas (Seg–Sex)</span><div class="text-lg font-extrabold text-rose-600">${absencesCount}</div></div>
                 `;
             }
         };
@@ -1970,7 +2434,7 @@
             if (!currentProofBase64) { showToast('Anexe o comprovativo.'); return; }
 
             await window.dbSaveJustification({ id: 'j_' + workerId + '_' + date, workerId, date, reason, proofImage: currentProofBase64 });
-            showToast('Justificação registada com sucesso!');
+            showToast('Justificação registada e falta abonada com sucesso!');
             e.target.reset();
             currentProofBase64 = '';
         }
@@ -2000,39 +2464,49 @@
             const w = workers.find(item => item.id === workerId);
             if (!w) return;
 
-            const logs = window.getLogs().filter(l => l.workerId === w.id).sort((a, b) => b.date.localeCompare(a.date));
+            const timeline = buildWorkerAttendanceTimeline(w);
             const advances = window.getAdvances().filter(a => a.workerId === w.id);
             const totalAdvances = advances.reduce((acc, item) => acc + Number(item.amount || 0), 0);
 
             const baseSalary = Number(w.salary || 0);
-            const totalDelayMins = logs.reduce((acc, l) => acc + Number(l.delayMins || 0), 0);
-            const totalExtraHours = logs.reduce((acc, l) => acc + Number(l.extraHours || 0), 0);
+            const dailyRate = baseSalary / 22;
             const hourlyRate = baseSalary / 176;
+
+            const totalDelayMins = timeline.reduce((acc, item) => acc + Number(item.delayMins || 0), 0);
+            const totalExtraHours = timeline.reduce((acc, item) => acc + Number(item.extraHours || 0), 0);
+            const absencesCount = timeline.filter(item => item.type === 'absent').length;
+            const halfDaysCount = timeline.filter(item => item.type === 'half_day' && item.intent !== 'extra').length;
+
             const extraBonus = totalExtraHours * hourlyRate * 1.5;
             const delayPenalty = (totalDelayMins / 60) * hourlyRate;
-            const netSalary = Math.max(0, baseSalary - totalAdvances - delayPenalty + extraBonus);
+            const absencePenalty = (absencesCount * dailyRate) + (halfDaysCount * (dailyRate / 2));
+            const netSalary = Math.max(0, baseSalary - totalAdvances - delayPenalty - absencePenalty + extraBonus);
 
             document.getElementById('report-net-salary').textContent = Math.round(netSalary).toLocaleString('pt-PT') + ' MT';
-            const uniqueDays = new Set(logs.map(l => l.date)).size;
-            document.getElementById('report-progress-text').textContent = `${uniqueDays} / 22 Dias`;
-            document.getElementById('report-progress-bar').style.width = `${Math.min(100, Math.round((uniqueDays / 22) * 100))}%`;
+            const uniquePresentDays = new Set(timeline.filter(t => t.type !== 'absent').map(t => t.date)).size;
+            document.getElementById('report-progress-text').textContent = `${uniquePresentDays} / 22 Dias`;
+            document.getElementById('report-progress-bar').style.width = `${Math.min(100, Math.round((uniquePresentDays / 22) * 100))}%`;
 
             document.getElementById('audit-report-stats').innerHTML = `
                 <div class="p-3 rounded-2xl bg-slate-50 border"><span class="text-[10px] text-slate-500 font-bold uppercase block">Salário Base</span><div class="text-sm font-extrabold text-slate-800">${baseSalary.toLocaleString('pt-PT')} MT</div></div>
                 <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><span class="text-[10px] text-emerald-700 font-bold uppercase block">Bónus Extras</span><div class="text-sm font-extrabold text-emerald-700">+${Math.round(extraBonus).toLocaleString('pt-PT')} MT</div></div>
                 <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] text-amber-700 font-bold uppercase block">Vales / Adiant.</span><div class="text-sm font-extrabold text-amber-700">-${totalAdvances.toLocaleString('pt-PT')} MT</div></div>
+                <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200"><span class="text-[10px] text-rose-700 font-bold uppercase block">Desc. Faltas/Meio</span><div class="text-sm font-extrabold text-rose-700">-${Math.round(absencePenalty).toLocaleString('pt-PT')} MT</div></div>
                 <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200"><span class="text-[10px] text-rose-700 font-bold uppercase block">Desc. Atrasos</span><div class="text-sm font-extrabold text-rose-700">-${Math.round(delayPenalty).toLocaleString('pt-PT')} MT</div></div>
             `;
 
-            document.getElementById('audit-report-table').innerHTML = logs.map(l => `
-                <tr>
-                    <td class="p-3 font-mono text-xs">${l.date}</td>
-                    <td class="p-3 text-xs">${l.intent === 'extra' ? 'Horas Extras' : 'Turno Normal'}</td>
-                    <td class="p-3 font-mono text-xs">${l.checkIn} → ${l.checkOut || 'Em Curso'}</td>
-                    <td class="p-3 text-xs font-bold ${l.delayMins > 0 ? 'text-rose-600' : 'text-slate-400'}">${l.delayMins || 0} min</td>
-                    <td class="p-3 text-xs font-bold ${l.delayMins > 0 ? 'text-rose-600' : 'text-emerald-600'}">${l.delayMins > 0 ? 'Desconto' : 'Regular'}</td>
-                </tr>
-            `).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs">Sem turnos registados.</td></tr>';
+            document.getElementById('audit-report-table').innerHTML = timeline.map(item => {
+                const isPenalty = item.type === 'absent' || item.type === 'half_day' || item.type === 'delay';
+                return `
+                    <tr>
+                        <td class="p-3 font-mono text-xs">${item.date}</td>
+                        <td class="p-3 text-xs font-semibold">${item.statusLabel}</td>
+                        <td class="p-3 font-mono text-xs">${item.checkIn} → ${item.checkOut}</td>
+                        <td class="p-3 text-xs font-bold ${item.delayMins > 0 ? 'text-rose-600' : 'text-slate-400'}">${item.delayMins || 0} min</td>
+                        <td class="p-3 text-xs font-bold ${isPenalty ? 'text-rose-600' : 'text-emerald-600'}">${isPenalty ? 'Desconto' : 'Regular'}</td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs">Sem histórico desde o cadastro.</td></tr>';
 
             document.getElementById('advances-list-container').innerHTML = window.getAdvances().map(a => `
                 <div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center">
@@ -2066,8 +2540,9 @@
                 showToast('🚫 Acesso negado: Apenas o chefe pode apagar registos do histórico.');
                 return;
             }
-            const confirmPass = prompt('🔒 Exclusão Restrita à Chefia.\nDigite a senha de administrador para apagar este registo permanente:');
-            if (confirmPass !== ADMIN_SECRET) {
+            const confirmPass = prompt('🔒 Exclusão Restrita à Chefia.
+Digite a senha de administrador para apagar este registo permanente:');
+            if (confirmPass !== window.getAdminPassword()) {
                 showToast('❌ Senha incorreta! O registo permanece intacto no histórico.');
                 return;
             }
@@ -2079,46 +2554,62 @@
         function buildWorkerFicheHtml(workerId, includeDeleteButton = true) {
             const w = window.getWorkers().find(item => item.id === workerId);
             if (!w) return '<p class="text-center text-slate-400 text-sm py-6">Colaborador não encontrado.</p>';
-            const logs = window.getLogs().filter(l => l.workerId === workerId).sort((a, b) => b.date.localeCompare(a.date));
+            const timeline = buildWorkerAttendanceTimeline(w);
             const justs = window.getJustifications().filter(j => j.workerId === workerId);
+
+            const totalAbsences = timeline.filter(t => t.type === 'absent').length;
+            const totalHalfDays = timeline.filter(t => t.type === 'half_day').length;
+            const totalPresents = timeline.filter(t => t.type === 'present' || t.type === 'delay' || t.type === 'extra').length;
 
             return `
                 <div class="flex flex-col sm:flex-row items-center gap-4 bg-white p-6 rounded-3xl border shadow-sm">
                     <img src="${w.photo}" class="w-24 h-24 rounded-full object-cover border-4 border-edm-500 shadow-md cursor-pointer" onclick="openZoomImage(this.src)" title="Ver foto oficial">
                     <div class="text-center sm:text-left flex-grow">
                         <h4 class="text-xl font-extrabold text-slate-900">${w.name}</h4>
-                        <p class="text-xs text-slate-500">${w.role} • Salário: ${Number(w.salary||0).toLocaleString('pt-PT')} MT</p>
+                        <p class="text-xs text-slate-500">${w.role} • Cadastro: <strong>${getWorkerStartDate(w)}</strong> • Salário: ${Number(w.salary||0).toLocaleString('pt-PT')} MT</p>
                         <p class="text-xs text-edm-600 font-bold mt-1">PIN Portaria: ${w.pin} | Senha Portal: ${w.portalPass}</p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-2 text-[11px] font-bold">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Presenças: ${totalPresents}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Meios Dias: ${totalHalfDays}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Faltas (Seg–Sex): ${totalAbsences}</span>
+                        </div>
                     </div>
                     <img src="12.png" alt="MAGUÊZI,SA" class="h-12 w-auto object-contain opacity-90" onerror="this.style.display='none'">
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-3">
-                        <h5 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-clock mr-1 text-edm-600"></i> Histórico Completo de Dias & Fotos da Portaria</h5>
+                        <h5 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-clock mr-1 text-edm-600"></i> Histórico Completo (Presenças, Meios Dias & Faltas)</h5>
                         <div class="space-y-2 max-h-72 overflow-y-auto">
-                            ${logs.map(l => `
-                                <div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center gap-2">
-                                    <div class="flex items-center gap-2">
-                                        ${l.capturedPhoto ? `<img src="${l.capturedPhoto}" class="w-10 h-10 rounded-full object-cover border cursor-pointer shadow" onclick="openZoomImage(this.src)" title="Ampliar foto da portaria">` : ''}
-                                        <div>
-                                            <p class="font-bold">${l.date} (${l.checkIn} → ${l.checkOut||'Em Curso'})</p>
-                                            <p class="text-[10px] text-slate-500">${l.intent}</p>
+                            ${timeline.map(item => {
+                                let badgeColor = 'text-emerald-600';
+                                if (item.type === 'absent') badgeColor = 'text-rose-600';
+                                else if (item.type === 'half_day' || item.type === 'delay') badgeColor = 'text-amber-600';
+                                else if (item.type === 'justified') badgeColor = 'text-blue-600';
+
+                                return `
+                                    <div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center gap-2">
+                                        <div class="flex items-center gap-2">
+                                            ${item.capturedPhoto ? `<img src="${item.capturedPhoto}" class="w-10 h-10 rounded-full object-cover border cursor-pointer shadow" onclick="openZoomImage(this.src)" title="Ampliar foto da portaria">` : ''}
+                                            <div>
+                                                <p class="font-bold">${item.date} (${item.checkIn} → ${item.checkOut})</p>
+                                                <p class="text-[10px] text-slate-500">${item.intent}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold ${badgeColor}">${item.statusLabel}</span>
+                                            ${includeDeleteButton && item.logId ? `<button onclick="deleteSingleLogByAdmin('${item.logId}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Apagar registo (Exclusivo Chefe)"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                                         </div>
                                     </div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-bold ${l.delayMins > 0 ? 'text-rose-600' : 'text-emerald-600'}">${l.delayMins > 0 ? 'Atraso '+l.delayMins+'m' : 'Pontual'}</span>
-                                        ${includeDeleteButton ? `<button onclick="deleteSingleLogByAdmin('${l.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Apagar registo (Exclusivo Chefe)"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                                    </div>
-                                </div>
-                            `).join('') || '<p class="text-xs text-slate-400">Nenhum registo.</p>'}
+                                `;
+                            }).join('') || '<p class="text-xs text-slate-400">Nenhum registo.</p>'}
                         </div>
                     </div>
 
                     <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-3">
                         <h5 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-shield-halved mr-1 text-edm-600"></i> Justificações & Comprovativos</h5>
                         <div class="space-y-2 max-h-72 overflow-y-auto">
-                            ${justs.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center"><span>${j.date}: ${j.reason}</span>${j.proofImage ? '<button onclick="openZoomImage(\''+j.proofImage+'\')" class="px-2 py-1 bg-edm-600 text-white rounded font-bold">Ver Comprovativo</button>' : ''}</div>`).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
+                            ${justs.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center"><span>${j.date}: ${j.reason}</span>${j.proofImage ? '<button onclick="openZoomImage(''+j.proofImage+'')" class="px-2 py-1 bg-edm-600 text-white rounded font-bold">Ver Comprovativo</button>' : ''}</div>`).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
                         </div>
                     </div>
                 </div>
@@ -2158,7 +2649,7 @@
             const workerId = document.getElementById('admin-dossier-select')?.value;
             const w = window.getWorkers().find(item => item.id === workerId);
             if (!w) return;
-            const logs = window.getLogs().filter(l => l.workerId === workerId).sort((a, b) => a.date.localeCompare(b.date));
+            const timeline = buildWorkerAttendanceTimeline(w);
 
             const html = `
                 <div style="display: flex; align-items: center; gap: 18px; background: #fff8f2; border: 2px solid #fed7aa; padding: 16px; border-radius: 14px; margin-bottom: 18px;">
@@ -2166,8 +2657,8 @@
                     <div style="font-size: 13px;">
                         <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${w.name}</div>
                         <div style="margin-top: 4px;"><strong>Cargo:</strong> ${w.role}</div>
+                        <div><strong>Data de Cadastro:</strong> ${getWorkerStartDate(w)}</div>
                         <div><strong>Salário Base:</strong> ${Number(w.salary||0).toLocaleString('pt-PT')} MZN</div>
-                        <div><strong>Estado:</strong> ${String(w.statusMode || '').toUpperCase()}</div>
                     </div>
                 </div>
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
@@ -2177,21 +2668,21 @@
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Regime</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Entrada</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Saída</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Normais</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Extras</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Normais</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Extras</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado / Ocorrência</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${logs.map(l => `
+                        ${timeline.map(item => `
                             <tr>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.date}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkOut || 'Em Curso'}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.normalHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.extraHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.date}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.intent}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkIn}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkOut}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.normalHours}h</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.extraHours}h</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.statusLabel}</td>
                             </tr>
                         `).join('') || '<tr><td colspan="7" style="border: 1px solid #cbd5e1; padding: 12px; text-align: center;">Sem registos.</td></tr>'}
                     </tbody>
@@ -2235,28 +2726,25 @@
             const startDate = document.getElementById('export-start-date').value;
             const endDate = document.getElementById('export-end-date').value;
             const targetWorkerId = document.getElementById('export-worker-select').value;
-            const logs = window.getLogs();
             const workers = window.getWorkers();
+            const targetWorker = workers.find(w => w.id === targetWorkerId);
 
-            const filteredLogs = logs.filter(l => {
-                if (startDate && l.date < startDate) return false;
-                if (endDate && l.date > endDate) return false;
-                if (targetWorkerId && l.workerId !== targetWorkerId) return false;
-                return true;
-            });
+            if (!targetWorker) { showToast('❌ Selecione um colaborador.'); return; }
+            const timeline = buildWorkerAttendanceTimeline(targetWorker, startDate || null, endDate || null);
 
-            let csv = '\uFEFFEmpresa;Data;Colaborador;Regime;Entrada;Saida;Horas Normais;Horas Extras;Atraso (min)\n';
-            filteredLogs.forEach(l => {
-                const w = workers.find(item => item.id === l.workerId) || { name: 'Desconhecido' };
-                csv += `MAGUÊZI,SA;${l.date};${w.name};${l.intent};${l.checkIn};${l.checkOut || 'Em Curso'};${l.normalHours || 0};${l.extraHours || 0};${l.delayMins || 0}\n`;
+            let csv = '﻿Empresa;Data;Colaborador;Regime;Entrada;Saida;Horas Normais;Horas Extras;Atraso (min);Ocorrencia
+';
+            timeline.forEach(item => {
+                csv += `MAGUÊZI,SA;${item.date};${targetWorker.name};${item.intent};${item.checkIn};${item.checkOut};${item.normalHours};${item.extraHours};${item.delayMins};${item.statusLabel}
+`;
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `MAGUEZI_SA_Relatorio_${startDate}_a_${endDate}.csv`;
+            link.download = `MAGUEZI_SA_Relatorio_${targetWorker.name}_${startDate}_a_${endDate}.csv`;
             link.click();
-            showToast('Ficheiro CSV baixado com sucesso!');
+            showToast('Ficheiro CSV (com presenças, meios dias e faltas) baixado com sucesso!');
         };
 
         window.downloadCorporatePhotoDossierPDF = function() {
@@ -2264,29 +2752,23 @@
             const startDate = document.getElementById('export-start-date').value;
             const endDate = document.getElementById('export-end-date').value;
             const workers = window.getWorkers();
-            const logs = window.getLogs();
 
             const worker = workers.find(w => w.id === workerId);
             if (!worker) { showToast('❌ Selecione um colaborador válido.'); return; }
 
-            const workerLogs = logs.filter(l => {
-                if (l.workerId !== workerId) return false;
-                if (startDate && l.date < startDate) return false;
-                if (endDate && l.date > endDate) return false;
-                return true;
-            }).sort((a, b) => a.date.localeCompare(b.date));
+            const timeline = buildWorkerAttendanceTimeline(worker, startDate || null, endDate || null).reverse();
 
             const html = `
                 <div style="font-size: 11px; color: #475569; margin-bottom: 12px;">
-                    <strong>Período:</strong> ${startDate || 'Início'} a ${endDate || 'Hoje'}
+                    <strong>Período:</strong> ${startDate || getWorkerStartDate(worker)} a ${endDate || 'Hoje'}
                 </div>
                 <div style="display: flex; align-items: center; gap: 18px; background: #fff8f2; border: 2px solid #fed7aa; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
                     <img src="${worker.photo}" alt="${worker.name}" style="width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid #f26522;">
                     <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; font-size: 13px; width: 100%;">
                         <div><strong>Nome:</strong> ${worker.name}</div>
                         <div><strong>Cargo:</strong> ${worker.role}</div>
+                        <div><strong>Data de Cadastro:</strong> ${getWorkerStartDate(worker)}</div>
                         <div><strong>Salário Base:</strong> ${Number(worker.salary||0).toLocaleString('pt-PT')} MZN</div>
-                        <div><strong>Estado:</strong> ${String(worker.statusMode || '').toUpperCase()}</div>
                     </div>
                 </div>
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
@@ -2298,19 +2780,19 @@
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Saída</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Normais</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Extras</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado / Ocorrência</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${workerLogs.map(l => `
+                        ${timeline.map(item => `
                             <tr>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.date}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkOut || 'Em Curso'}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.normalHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.extraHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.date}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.intent}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkIn}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.checkOut}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.normalHours}h</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.extraHours}h</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${item.statusLabel}</td>
                             </tr>
                         `).join('') || '<tr><td colspan="7" style="border: 1px solid #cbd5e1; padding: 12px; text-align: center; color: #94a3b8;">Nenhum registo no período selecionado.</td></tr>'}
                     </tbody>
@@ -2342,7 +2824,7 @@
 
         async function executeSystemWipeFinal() {
             const pass = document.getElementById('wipe-confirm-pass').value.trim();
-            if (!isAdminAuthenticated || pass !== ADMIN_SECRET) {
+            if (!isAdminAuthenticated || pass !== window.getAdminPassword()) {
                 showToast('❌ Senha de administrador incorreta! Apenas o chefe pode apagar o histórico.');
                 return;
             }
