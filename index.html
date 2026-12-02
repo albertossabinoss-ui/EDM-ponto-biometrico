@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -1518,6 +1517,14 @@
         window.closeZoomModal = function() {
             document.getElementById('modal-image-zoom').classList.add('hidden');
         };
+
+        window.openJustificationProofById = function(justId) {
+            const j = window.getJustifications().find(item => item.id === justId);
+            if (j && j.proofImage) {
+                window.openZoomImage(j.proofImage);
+            }
+        };
+
 
         // PORTAL DO TRABALHADOR EM TELA CHEIA
         function openWorkerLoginModal() {
