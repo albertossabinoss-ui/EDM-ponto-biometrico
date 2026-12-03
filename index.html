@@ -67,7 +67,7 @@
             transition: all 0.35s ease;
         }
         .neon-card-panel {
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.94);
             border: 1px solid var(--neon-color);
             box-shadow: 0 0 30px var(--neon-glow), 0 25px 50px -12px rgba(0, 0, 0, 0.75);
             transition: border-color 0.35s ease, box-shadow 0.35s ease;
@@ -80,6 +80,66 @@
         .neon-accent-btn:hover {
             filter: brightness(1.08);
             transform: translateY(-1px);
+        }
+
+        /* CENA ANIMADA DO TÉCNICO EPI EDM DENTRO DO PORTAL DO TRABALHADOR */
+        .portal-intro-overlay {
+            position: relative;
+            width: 100%;
+            min-height: 410px;
+            border-radius: 1.5rem;
+            background: radial-gradient(circle at 30% 25%, rgba(242, 101, 34, 0.28), rgba(15, 23, 42, 0.97) 70%);
+            border: 1px solid rgba(242, 101, 34, 0.5);
+            box-shadow: 0 24px 55px rgba(2, 6, 23, 0.75);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .portal-intro-floor {
+            position: relative;
+            height: 54px;
+            background: linear-gradient(180deg, rgba(242, 101, 34, 0.16) 0%, rgba(2, 6, 23, 0.95) 100%);
+            border-top: 1px solid rgba(251, 146, 60, 0.35);
+        }
+        .portal-tech-stage-pos {
+            position: absolute;
+            bottom: 42px;
+            left: 0px;
+            width: 220px;
+            height: 265px;
+            z-index: 15;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .portal-ground-briefcase {
+            position: absolute;
+            bottom: 42px;
+            width: 72px;
+            height: 58px;
+            z-index: 12;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .portal-ground-briefcase.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .portal-briefcase-lid {
+            transform-origin: 10px 22px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .portal-ground-briefcase.opened .portal-briefcase-lid {
+            transform: rotate(-115deg) translate(-2px, -2px);
+        }
+        .portal-briefcase-laptop-prop {
+            transition: transform 0.45s ease, opacity 0.3s ease;
+        }
+        .portal-ground-briefcase.laptop-taken .portal-briefcase-laptop-prop {
+            transform: translateY(-20px);
+            opacity: 0;
         }
 
         /* IMPRESSÃO ISOLADA APENAS DA FICHA / RELATÓRIO ATIVO */
@@ -133,11 +193,11 @@
                     <i class="fa-solid fa-spinner fa-spin"></i>
                     <span id="ai-engine-status">A carregar IA...</span>
                 </div>
-                <button onclick="openWorkerLoginModal()" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-edm-50 hover:bg-edm-100 text-edm-800 text-xs sm:text-sm font-semibold transition border border-edm-200">
+                <button type="button" onclick="openWorkerLoginModal()" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-edm-50 hover:bg-edm-100 text-edm-800 text-xs sm:text-sm font-semibold transition border border-edm-200 cursor-pointer">
                     <i class="fa-solid fa-id-card text-edm-600"></i>
                     <span>Portal do Trabalhador</span>
                 </button>
-                <button id="btn-toggle-admin" onclick="handleAdminAccessClick()" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                <button type="button" id="btn-toggle-admin" onclick="handleAdminAccessClick()" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
                     <i class="fa-solid fa-user-shield text-edm-400"></i>
                     <span id="admin-btn-text">Área Restrita</span>
                 </button>
@@ -208,7 +268,7 @@
                         <span id="live-face-feedback" class="mt-3 text-[11px] font-bold text-slate-300">Posicione o rosto no centro</span>
                     </div>
 
-                    <button id="btn-scan-face" onclick="startRealAiFacialScan()" class="w-full py-3.5 rounded-xl bg-edm-600 hover:bg-edm-700 disabled:bg-slate-400 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+                    <button type="button" id="btn-scan-face" onclick="startRealAiFacialScan()" class="w-full py-3.5 rounded-xl bg-edm-600 hover:bg-edm-700 disabled:bg-slate-400 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-face-viewfinder"></i> Validar Identidade Facial
                     </button>
                 </div>
@@ -226,7 +286,7 @@
                         <form onsubmit="handlePasswordClockIn(event)" class="mt-4 space-y-3">
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
-                                <input type="password" id="worker-pin-input" required autocomplete="off" placeholder="••••" 
+                                <input type="password" id="worker-pin-input" required autocomplete="off" placeholder="••••"
                                     class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-lg font-bold tracking-widest text-slate-800 focus:bg-white focus:ring-2 focus:ring-edm-500 outline-none">
                             </div>
 
@@ -279,21 +339,21 @@
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="switchToTerminal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">Voltar ao Terminal</button>
-                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Terminar Sessão</button>
+                    <button type="button" onclick="switchToTerminal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">Voltar ao Terminal</button>
+                    <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Terminar Sessão</button>
                 </div>
             </div>
 
             <!-- Abas do Administrador -->
             <div class="flex overflow-x-auto gap-2 pb-1 no-print">
-                <button onclick="setAdminTab('dashboard')" id="tab-btn-dashboard" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-edm-600 text-white shadow-sm whitespace-nowrap">1. Fiscalização</button>
-                <button onclick="setAdminTab('charts')" id="tab-btn-charts" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">2. Gráficos</button>
-                <button onclick="setAdminTab('workers')" id="tab-btn-workers" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">3. Colaboradores & Senhas</button>
-                <button onclick="setAdminTab('calendar')" id="tab-btn-calendar" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">4. Calendário Espetacular</button>
-                <button onclick="setAdminTab('reports')" id="tab-btn-reports" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">5. Salários & Vales</button>
-                <button onclick="setAdminTab('history')" id="tab-btn-history" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">6. Histórico Geral & Ficha 360º</button>
-                <button onclick="setAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">7. Relatórios em Ficha (Foto)</button>
-                <button onclick="setAdminTab('wipe')" id="tab-btn-wipe" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 8. Limpar Sistema (Zerar)</button>
+                <button type="button" onclick="setAdminTab('dashboard')" id="tab-btn-dashboard" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-edm-600 text-white shadow-sm whitespace-nowrap">1. Fiscalização</button>
+                <button type="button" onclick="setAdminTab('charts')" id="tab-btn-charts" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">2. Gráficos</button>
+                <button type="button" onclick="setAdminTab('workers')" id="tab-btn-workers" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">3. Colaboradores & Senhas</button>
+                <button type="button" onclick="setAdminTab('calendar')" id="tab-btn-calendar" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">4. Calendário Espetacular</button>
+                <button type="button" onclick="setAdminTab('reports')" id="tab-btn-reports" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">5. Salários & Vales</button>
+                <button type="button" onclick="setAdminTab('history')" id="tab-btn-history" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">6. Histórico Geral & Ficha 360º</button>
+                <button type="button" onclick="setAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">7. Relatórios em Ficha (Foto)</button>
+                <button type="button" onclick="setAdminTab('wipe')" id="tab-btn-wipe" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 8. Limpar Sistema (Zerar)</button>
             </div>
 
             <!-- ABA 1: DASHBOARD -->
@@ -369,7 +429,7 @@
                         </div>
                         <form onsubmit="saveWorker(event)" class="space-y-4">
                             <input type="hidden" id="edit-worker-id" value="">
-                            
+
                             <div class="flex flex-col items-center p-4 bg-edm-50 rounded-2xl border border-dashed space-y-3">
                                 <img id="worker-photo-preview" src="https://ui-avatars.com/api/?name=Novo&background=F26522&color=fff&size=128" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md cursor-pointer" onclick="openZoomImage(this.src)">
                                 <div id="biometric-extraction-status" class="text-[11px] font-bold text-slate-500 text-center">
@@ -433,7 +493,7 @@
                     <div class="lg:col-span-7 bg-white rounded-3xl p-6 border shadow-sm">
                         <div class="flex justify-between items-center mb-4">
                             <h3 class="font-bold text-lg text-slate-800">Quadro de Pessoal (<span id="workers-count-badge">0</span>)</h3>
-                            <button onclick="printWorkersReport()" class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-print mr-1"></i> Imprimir Quadro</button>
+                            <button type="button" onclick="printWorkersReport()" class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-print mr-1"></i> Imprimir Quadro</button>
                         </div>
                         <div id="workers-list-container" class="space-y-3"></div>
                     </div>
@@ -504,7 +564,7 @@
                             </div>
                             <div class="flex gap-2">
                                 <select id="report-worker-select" onchange="renderAuditReports()" class="px-3 py-2 border rounded-xl text-sm bg-slate-50 font-semibold"></select>
-                                <button onclick="printWorkerPayslip()" class="px-4 py-2 bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> Imprimir Recibo</button>
+                                <button type="button" onclick="printWorkerPayslip()" class="px-4 py-2 bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> Imprimir Recibo</button>
                             </div>
                         </div>
 
@@ -582,8 +642,8 @@
                         </div>
                         <div class="flex flex-wrap gap-2 w-full md:w-auto">
                             <select id="admin-dossier-select" onchange="renderWorkerDossierFromAdmin()" class="px-3 py-2 border rounded-xl text-sm bg-edm-50 font-bold text-edm-800 flex-grow md:w-64"></select>
-                            <button onclick="openFullScreenWorkerFiche()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-maximize mr-1"></i> Abrir Ficha em Tela Cheia</button>
-                            <button onclick="printCurrentWorkerDossierPDF()" class="px-4 py-2 bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-print mr-1"></i> Imprimir Ficha</button>
+                            <button type="button" onclick="openFullScreenWorkerFiche()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-maximize mr-1"></i> Abrir Ficha em Tela Cheia</button>
+                            <button type="button" onclick="printCurrentWorkerDossierPDF()" class="px-4 py-2 bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold rounded-xl shadow"><i class="fa-solid fa-print mr-1"></i> Imprimir Ficha</button>
                         </div>
                     </div>
 
@@ -656,10 +716,10 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t">
-                            <button onclick="downloadCustomExcelCSV()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
+                            <button type="button" onclick="downloadCustomExcelCSV()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-file-excel"></i> Baixar Tabela CSV
                             </button>
-                            <button onclick="downloadCorporatePhotoDossierPDF()" class="py-3 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
+                            <button type="button" onclick="downloadCorporatePhotoDossierPDF()" class="py-3 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-xs shadow flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-print"></i> Imprimir / Exportar Ficha com Logótipo
                             </button>
                         </div>
@@ -679,12 +739,12 @@
                             Esta operação elimina permanentemente todo o histórico acumulado na base de dados. Exige confirmação da senha de chefia.
                         </p>
                     </div>
-                    
+
                     <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs font-semibold text-rose-800">
                         ⚠️ Atenção: Os colaboradores cadastrados serão mantidos, mas todo o histórico permanente e registos de fotos serão apagados definitivamente.
                     </div>
 
-                    <button onclick="executeSystemWipeStep1()" class="py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md inline-flex items-center gap-2">
+                    <button type="button" onclick="executeSystemWipeStep1()" class="py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md inline-flex items-center gap-2">
                         <i class="fa-solid fa-trash-can"></i> Iniciar Limpeza Geral Definitiva
                     </button>
                 </div>
@@ -706,10 +766,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="printCurrentWorkerDossierPDF()" class="px-4 py-2 rounded-xl bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold shadow">
+                    <button type="button" onclick="printCurrentWorkerDossierPDF()" class="px-4 py-2 rounded-xl bg-edm-600 hover:bg-edm-700 text-white text-xs font-bold shadow">
                         <i class="fa-solid fa-print mr-1"></i> Imprimir Só Esta Ficha
                     </button>
-                    <button onclick="closeFullScreenWorkerFiche()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+                    <button type="button" onclick="closeFullScreenWorkerFiche()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
                         <i class="fa-solid fa-compress mr-1"></i> Fechar Tela Cheia
                     </button>
                 </div>
@@ -734,20 +794,20 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="cycleNeonLampColor()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-bold border border-slate-700 flex items-center gap-2 shadow">
+                    <button type="button" onclick="cycleNeonLampColor()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-bold border border-slate-700 flex items-center gap-2 shadow cursor-pointer">
                         <i class="fa-solid fa-lightbulb" style="color: var(--neon-color);"></i>
                         <span>Mudar Luz Neon</span>
                     </button>
-                    <button type="button" onclick="closeWorkerPortalModal()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-rose-600 text-white text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
+                    <button type="button" onclick="closeWorkerPortalModal()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-rose-600 text-white text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow cursor-pointer">
                         <i class="fa-solid fa-xmark"></i>
                         <span>Sair</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Centro: Candeeiro Neon Animado + Formulário / Histórico -->
+            <!-- Centro: Candeeiro Neon Animado + Técnico EPI / Login / Histórico -->
             <div class="max-w-5xl w-full mx-auto my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10">
-                <!-- Candeeiro Neon Interativo (Estilo Vídeo) -->
+                <!-- Candeeiro Neon Interativo -->
                 <div class="lg:col-span-5 flex flex-col items-center justify-center relative select-none">
                     <div class="relative flex flex-col items-center cursor-pointer group" onclick="cycleNeonLampColor()" title="Clique para alternar a luz neon">
                         <div class="w-44 h-24 rounded-t-full lamp-shade-glow flex items-center justify-center relative z-10">
@@ -766,24 +826,298 @@
                     </p>
                 </div>
 
-                <!-- Painel Direito: Login ou Dados do Trabalhador -->
+                <!-- Painel Direito: Animação Técnico EPI -> Login -> Dashboard do Trabalhador -->
                 <div class="lg:col-span-7">
-                    <div id="portal-login-screen" class="neon-card-panel rounded-3xl p-7 sm:p-10 space-y-6 text-center">
+                    <!-- Cena de Entrada Animada do Técnico de EPI da EDM / MAGUÊZI -->
+                    <div id="portal-intro-scene" class="portal-intro-overlay p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 z-20">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-edm-500/20 border border-edm-400/40 text-edm-300 text-[11px] font-bold">
+                                <span class="w-2 h-2 rounded-full bg-edm-400 animate-ping"></span>
+                                <span id="portal-intro-status">Técnico de EPI EDM a caminhar...</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="startPortalIntroSequence()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/15 transition cursor-pointer">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Repetir
+                                </button>
+                                <button type="button" onclick="skipPortalIntroToLogin()" class="px-3 py-1.5 rounded-xl bg-edm-600 hover:bg-edm-500 text-white text-[11px] font-bold shadow transition cursor-pointer">
+                                    Ir para Login <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative flex-grow w-full min-h-[275px]" id="portal-intro-canvas-area">
+                            <div class="portal-tech-stage-pos" id="portalTechPos">
+                                <svg id="portalEdmTechSvg" width="220" height="265" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                                    <defs>
+                                        <linearGradient id="pSuitOrangeMain" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#D9531E" />
+                                            <stop offset="50%" stop-color="#F26522" />
+                                            <stop offset="100%" stop-color="#C2410C" />
+                                        </linearGradient>
+                                        <linearGradient id="pSuitOrangeDark" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#C2410C" />
+                                            <stop offset="100%" stop-color="#9A3412" />
+                                        </linearGradient>
+                                        <linearGradient id="pHelmetGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FB923C" />
+                                            <stop offset="60%" stop-color="#F26522" />
+                                            <stop offset="100%" stop-color="#C2410C" />
+                                        </linearGradient>
+                                        <linearGradient id="pSkinGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#A8704C" />
+                                            <stop offset="65%" stop-color="#8D5B3C" />
+                                            <stop offset="100%" stop-color="#72462B" />
+                                        </linearGradient>
+                                        <linearGradient id="pReflectiveStripe" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#CBD5E1" />
+                                            <stop offset="50%" stop-color="#FFFFFF" />
+                                            <stop offset="100%" stop-color="#94A3B8" />
+                                        </linearGradient>
+                                        <linearGradient id="pAluminumBody" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#F1F5F9" />
+                                            <stop offset="55%" stop-color="#CBD5E1" />
+                                            <stop offset="100%" stop-color="#64748B" />
+                                        </linearGradient>
+                                        <linearGradient id="pLaptopScreen" x1="0" y1="1" x2="0" y2="0">
+                                            <stop offset="0%" stop-color="#0284C7" />
+                                            <stop offset="60%" stop-color="#38BDF8" />
+                                            <stop offset="100%" stop-color="#E0F2FE" />
+                                        </linearGradient>
+                                        <radialGradient id="pScreenGlow" cx="0.5" cy="0.6" r="0.6">
+                                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
+                                            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                                        </radialGradient>
+                                    </defs>
+
+                                    <ellipse id="portalCharShadow" cx="110" cy="284" rx="40" ry="6.5" fill="rgba(2, 6, 23, 0.58)" />
+
+                                    <!-- PERFIL: CAMINHANDO COM PASSOS HUMANOS E AGACHANDO -->
+                                    <g id="portalSideProfileGroup">
+                                        <g id="pLeftHip" transform="translate(105, 168)">
+                                            <rect x="-10" y="-4" width="20" height="54" rx="10" fill="url(#pSuitOrangeDark)" />
+                                            <rect x="-10" y="30" width="20" height="7" fill="url(#pReflectiveStripe)" opacity="0.85" />
+                                            <g id="pLeftKnee" transform="translate(0, 48)">
+                                                <rect x="-9" y="-4" width="18" height="52" rx="9" fill="#9A3412" />
+                                                <rect x="-9" y="28" width="18" height="6.5" fill="#94A3B8" />
+                                                <g id="pLeftAnkle" transform="translate(0, 48)">
+                                                    <path d="M-10 -2 H13 C19 -2 23 2 23 9 V14 H-10 V-2 Z" fill="#1E293B" />
+                                                    <rect x="-11" y="12" width="35" height="4.5" rx="2" fill="#475569" />
+                                                </g>
+                                            </g>
+                                        </g>
+
+                                        <g id="pLeftShoulder" transform="translate(105, 102)">
+                                            <rect x="-8" y="-3" width="16" height="33" rx="8" fill="url(#pSuitOrangeDark)" />
+                                            <rect x="-8" y="16" width="16" height="6.5" fill="#CBD5E1" />
+                                            <g id="pLeftElbow" transform="translate(0, 29)">
+                                                <rect x="-7.5" y="-2" width="15" height="30" rx="7.5" fill="#9A3412" />
+                                                <path d="M-8 25 H8 V33 C8 38 4.5 40 0 40 C-4.5 40 -8 38 -8 33 V25 Z" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.2" />
+                                            </g>
+                                        </g>
+
+                                        <g id="pPelvisAndTorso" transform="translate(105, 166)">
+                                            <path d="M-17 -12 H17 L19 10 H-19 Z" fill="#D9531E" />
+                                            <path d="M-17 -68 C-17 -75 -10 -78 0 -78 C10 -78 17 -75 17 -68 L19 -10 H-19 L-17 -68 Z" fill="url(#pSuitOrangeMain)" />
+                                            <path d="M-6 -78 L2 -60 L9 -78 Z" fill="#FACC15" />
+                                            <path d="M-11 -79 L-2 -67 L-8 -61 L-15 -72 Z" fill="#FB923C" stroke="#C2410C" stroke-width="1" />
+                                            <path d="M11 -79 L4 -67 L9 -61 L15 -72 Z" fill="#FB923C" stroke="#C2410C" stroke-width="1" />
+                                            <rect x="-18" y="-51" width="36" height="9.5" fill="url(#pReflectiveStripe)" />
+                                            <g transform="translate(0, -14)">
+                                                <rect x="-20" y="-4" width="40" height="9" rx="3" fill="#1E293B" />
+                                                <rect x="-15" y="-5" width="6.5" height="10.5" rx="1.5" fill="#93C5FD" stroke="#475569" stroke-width="1" />
+                                                <rect x="7" y="-5" width="6.5" height="10.5" rx="1.5" fill="#93C5FD" stroke="#475569" stroke-width="1" />
+                                                <rect x="-13" y="1" width="16" height="18" rx="3.5" fill="#D6B899" stroke="#785A3C" stroke-width="1.2" />
+                                            </g>
+
+                                            <g id="pHeadGroup" transform="translate(0, -80)">
+                                                <rect x="-6" y="-12" width="12" height="15" rx="6" fill="#8D5B3C" />
+                                                <rect x="-14" y="-40" width="30" height="32" rx="15" fill="url(#pSkinGrad)" />
+                                                <path d="M-14 -33 C-14 -42 -3 -42 -3 -32 V-21 C-6 -20 -11 -21 -13 -24 Z" fill="#18181B" />
+                                                <circle cx="-11" cy="-25" r="3.6" fill="#8D5B3C" />
+                                                <path d="M2 -31 Q8 -33 13 -31" stroke="#18181B" stroke-width="2" stroke-linecap="round" fill="none" />
+                                                <ellipse cx="8" cy="-26" rx="3.5" ry="2.8" fill="#FFFFFF" />
+                                                <circle cx="9" cy="-26" r="2.1" fill="#18181B" />
+                                                <path d="M14 -25 L17 -20 L13.5 -19" stroke="#6F4226" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                                <path d="M5 -15 Q10 -12 14 -15.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                                                <g transform="translate(0, -36)">
+                                                    <path d="M-17 0 C-17 -17 19 -17 19 0 Z" fill="url(#pHelmetGrad)" stroke="#C2410C" stroke-width="1.2" />
+                                                    <circle cx="10" cy="-7" r="4.2" fill="#D9531E" stroke="#FED7AA" stroke-width="0.9" />
+                                                    <text x="10" y="-5.6" font-size="3.4" font-weight="800" fill="#FFFFFF" text-anchor="middle">EDM</text>
+                                                    <path d="M-19 -0.5 H24 C26 -0.5 26.5 2.2 24 2.8 L-18 2 C-20 1.6 -20 -0.5 -19 -0.5 Z" fill="#D9531E" />
+                                                </g>
+                                            </g>
+                                        </g>
+
+                                        <g id="pRightHip" transform="translate(105, 168)">
+                                            <rect x="-10.5" y="-4" width="21" height="54" rx="10.5" fill="url(#pSuitOrangeMain)" />
+                                            <rect x="-10.5" y="30" width="21" height="7" fill="url(#pReflectiveStripe)" />
+                                            <g id="pRightKnee" transform="translate(0, 48)">
+                                                <rect x="-9.5" y="-4" width="19" height="52" rx="9.5" fill="#D9531E" />
+                                                <rect x="-9.5" y="28" width="19" height="7" fill="url(#pReflectiveStripe)" />
+                                                <g id="pRightAnkle" transform="translate(0, 48)">
+                                                    <path d="M-10.5 -2 H14 C20 -2 24 2 24 9 V14 H-10.5 V-2 Z" fill="#0F172A" />
+                                                    <rect x="-11.5" y="12" width="36.5" height="4.8" rx="2" fill="#334155" />
+                                                </g>
+                                            </g>
+                                        </g>
+
+                                        <g id="pRightShoulder" transform="translate(105, 102)">
+                                            <rect x="-8.5" y="-3" width="17" height="33" rx="8.5" fill="url(#pSuitOrangeMain)" />
+                                            <rect x="-8.5" y="15" width="17" height="7" fill="url(#pReflectiveStripe)" />
+                                            <g id="pRightElbow" transform="translate(0, 29)">
+                                                <rect x="-8" y="-2" width="16" height="30" rx="8" fill="#D9531E" />
+                                                <g id="pHandBriefcase" transform="translate(0, 34)">
+                                                    <path d="M-9 3 V-3.5 C-9 -6 -6.5 -7.5 -3.5 -7.5 H3.5 C6.5 -7.5 9 -6 9 -3.5 V3" stroke="#0F172A" stroke-width="3.6" fill="none" stroke-linecap="round" />
+                                                    <rect x="-26" y="2" width="52" height="36" rx="5.5" fill="#18181B" stroke="#09090B" stroke-width="2" />
+                                                    <rect x="-16" y="2" width="4.5" height="36" fill="#09090B" />
+                                                    <rect x="11.5" y="2" width="4.5" height="36" fill="#09090B" />
+                                                </g>
+                                                <g transform="translate(0, 26)">
+                                                    <rect x="-8" y="-2" width="16" height="6" rx="2" fill="#6B7280" />
+                                                    <rect x="-8" y="3" width="16" height="11" rx="5.5" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.2" />
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+
+                                    <!-- FRONTAL: OLHANDO PARA O UTILIZADOR E SEGURANDO LAPTOP REALISTA -->
+                                    <g id="portalFrontFacingGroup" style="opacity: 0;">
+                                        <g transform="translate(92, 168)">
+                                            <rect x="-12" y="0" width="24" height="52" rx="11" fill="url(#pSuitOrangeMain)" />
+                                            <rect x="-12" y="32" width="24" height="7" fill="url(#pReflectiveStripe)" />
+                                            <rect x="-11" y="48" width="22" height="52" rx="10" fill="#D9531E" />
+                                            <rect x="-11" y="78" width="22" height="7" fill="url(#pReflectiveStripe)" />
+                                            <path d="M-12 96 H12 L14 112 H-14 Z" fill="#0F172A" />
+                                        </g>
+                                        <g transform="translate(128, 168)">
+                                            <rect x="-12" y="0" width="24" height="52" rx="11" fill="url(#pSuitOrangeMain)" />
+                                            <rect x="-12" y="32" width="24" height="7" fill="url(#pReflectiveStripe)" />
+                                            <rect x="-11" y="48" width="22" height="52" rx="10" fill="#D9531E" />
+                                            <rect x="-11" y="78" width="22" height="7" fill="url(#pReflectiveStripe)" />
+                                            <path d="M-12 96 H12 L14 112 H-14 Z" fill="#0F172A" />
+                                        </g>
+
+                                        <g transform="translate(110, 166)">
+                                            <path d="M-28 -12 H28 L30 12 H-30 Z" fill="#D9531E" />
+                                            <path d="M-30 -68 C-30 -76 -18 -80 0 -80 C18 -80 30 -76 30 -68 L28 -10 H-28 L-30 -68 Z" fill="url(#pSuitOrangeMain)" />
+                                            <path d="M-10 -80 L0 -58 L10 -80 Z" fill="#FACC15" />
+                                            <rect x="-29" y="-51" width="58" height="10" fill="url(#pReflectiveStripe)" />
+                                            <g transform="translate(0, -14)">
+                                                <rect x="-30" y="-4" width="60" height="9.5" rx="3" fill="#1E293B" />
+                                                <rect x="-29" y="2" width="15" height="18" rx="3.5" fill="#D6B899" stroke="#785A3C" stroke-width="1.2" />
+                                                <rect x="14" y="2" width="15" height="18" rx="3.5" fill="#D6B899" stroke="#785A3C" stroke-width="1.2" />
+                                            </g>
+
+                                            <g transform="translate(0, -82)">
+                                                <rect x="-8" y="-12" width="16" height="15" rx="7" fill="#8D5B3C" />
+                                                <circle cx="-18" cy="-25" r="4" fill="#8D5B3C" />
+                                                <circle cx="18" cy="-25" r="4" fill="#8D5B3C" />
+                                                <rect x="-17" y="-41" width="34" height="33" rx="16" fill="url(#pSkinGrad)" />
+                                                <path d="M-17 -33 C-17 -41 -11 -41 -11 -33 V-26 C-14 -26 -16 -28 -17 -30 Z" fill="#18181B" />
+                                                <path d="M17 -33 C17 -41 11 -41 11 -33 V-26 C14 -26 16 -28 17 -30 Z" fill="#18181B" />
+                                                <path d="M-12 -31 Q-7.5 -33.5 -3.5 -31" stroke="#18181B" stroke-width="2" stroke-linecap="round" fill="none" />
+                                                <path d="M3.5 -31 Q7.5 -33.5 12 -31" stroke="#18181B" stroke-width="2" stroke-linecap="round" fill="none" />
+                                                <ellipse cx="-7.5" cy="-25.5" rx="4" ry="3.1" fill="#FFFFFF" />
+                                                <circle cx="-7.5" cy="-25.5" r="2.3" fill="#18181B" />
+                                                <ellipse cx="7.5" cy="-25.5" rx="4" ry="3.1" fill="#FFFFFF" />
+                                                <circle cx="7.5" cy="-25.5" r="2.3" fill="#18181B" />
+                                                <path d="M-6.5 -14.5 Q0 -10.5 6.5 -14.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                                                <g transform="translate(0, -36)">
+                                                    <path d="M-20 0 C-20 -19 20 -19 20 0 Z" fill="url(#pHelmetGrad)" stroke="#C2410C" stroke-width="1.2" />
+                                                    <circle cx="0" cy="-7" r="4.8" fill="#D9531E" stroke="#FED7AA" stroke-width="1" />
+                                                    <text x="0" y="-5.5" font-size="3.6" font-weight="800" fill="#FFFFFF" text-anchor="middle">EDM</text>
+                                                    <path d="M-23 -0.5 H23 C25 -0.5 25 2.5 22 2.8 H-22 C-25 2.5 -25 -0.5 -23 -0.5 Z" fill="#D9531E" />
+                                                </g>
+                                            </g>
+                                        </g>
+
+                                        <g transform="translate(142, 102)">
+                                            <path d="M-7 0 L6 32" stroke="url(#pSuitOrangeMain)" stroke-width="17" stroke-linecap="round" />
+                                            <rect x="-8" y="13" width="16" height="6.5" rx="2" fill="url(#pReflectiveStripe)" transform="rotate(-20 0 16)" />
+                                            <path d="M6 32 L-16 44" stroke="#D9531E" stroke-width="15" stroke-linecap="round" />
+                                        </g>
+                                        <g transform="translate(78, 102)">
+                                            <path d="M7 0 L-6 30" stroke="url(#pSuitOrangeMain)" stroke-width="17" stroke-linecap="round" />
+                                            <rect x="-8" y="13" width="16" height="6.5" rx="2" fill="url(#pReflectiveStripe)" transform="rotate(20 0 16)" />
+                                            <path d="M-6 30 L16 38" stroke="#D9531E" stroke-width="15" stroke-linecap="round" />
+                                        </g>
+
+                                        <g id="portalRealisticLaptop" transform="translate(110, 134)">
+                                            <ellipse cx="0" cy="-12" rx="46" ry="34" fill="url(#pScreenGlow)" />
+                                            <g id="portalLaptopLid" transform="translate(-14, 4) scale(1, 0.15)">
+                                                <path d="M-24 -42 C-24 -44 -22 -46 -20 -46 H38 C40 -46 42 -44 42 -42 L48 0 H-18 Z" fill="url(#pAluminumBody)" stroke="#475569" stroke-width="1.2" />
+                                                <path d="M-21 -43 H39 L44.5 -2.5 H-15.5 Z" fill="#0F172A" />
+                                                <circle cx="9" cy="-44.2" r="1" fill="#38BDF8" />
+                                                <path d="M-19 -41 H37 L42 -4 H-13.5 Z" fill="url(#pLaptopScreen)" />
+                                                <rect x="-8" y="-33" width="36" height="4" rx="1.5" fill="#FFFFFF" opacity="0.85" />
+                                                <rect x="-4" y="-25" width="28" height="3.5" rx="1" fill="#E0F2FE" opacity="0.7" />
+                                                <rect x="2" y="-18" width="18" height="4.5" rx="1.5" fill="#F26522" />
+                                            </g>
+                                            <g transform="translate(0, 4)">
+                                                <path d="M-32 0 H34 L42 9 C42 11 40 12 38 12 H-24 C-26 12 -28 11 -28 9 Z" fill="#64748B" />
+                                                <path d="M-32 0 H34 L41 8.5 H-25 Z" fill="url(#pAluminumBody)" stroke="#475569" stroke-width="0.9" />
+                                                <path d="M-24 1.2 H28 L31 5.2 H-21 Z" fill="#1E293B" />
+                                                <line x1="-22" y1="2.4" x2="27" y2="2.4" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2.5 1.2" />
+                                                <line x1="-21" y1="3.9" x2="28" y2="3.9" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.8 1.2" />
+                                            </g>
+                                            <g transform="translate(24, 12)">
+                                                <rect x="-8" y="-3" width="16" height="9" rx="4.5" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.2" />
+                                            </g>
+                                            <g id="portalTypingHand" transform="translate(-18, 6)">
+                                                <rect x="-8" y="-4" width="15" height="8.5" rx="4" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.2" />
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="portal-ground-briefcase" id="portalGroundBriefcase">
+                                <svg width="72" height="58" viewBox="0 0 78 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <ellipse cx="39" cy="58" rx="30" ry="4.5" fill="rgba(2, 6, 23, 0.55)" />
+                                    <rect x="11" y="24" width="56" height="32" rx="4.5" fill="#09090B" />
+                                    <g class="portal-briefcase-laptop-prop">
+                                        <rect x="17" y="17" width="44" height="15" rx="2.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
+                                        <rect x="31" y="21" width="16" height="3" rx="1" fill="#F26522" />
+                                    </g>
+                                    <rect x="10" y="27" width="58" height="30" rx="5.5" fill="#18181B" stroke="#09090B" stroke-width="2" />
+                                    <g class="portal-briefcase-lid">
+                                        <path d="M29 18 V12 C29 9.5 31 8 34 8 H44 C47 8 49 9.5 49 12 V18" stroke="#09090B" stroke-width="3.6" fill="none" stroke-linecap="round" />
+                                        <path d="M10 22.5 C10 19.5 12 17.5 15 17.5 H63 C66 17.5 68 19.5 68 22.5 V29 H10 V22.5 Z" fill="#27272A" stroke="#09090B" stroke-width="2" />
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="portal-intro-floor px-3 flex items-center justify-between text-[11px] text-slate-400">
+                            <span>EPI Oficial • Capacete & Uniforme EDM / MAGUÊZI,SA</span>
+                            <span class="text-edm-300 font-semibold">A ligar terminal de acesso...</span>
+                        </div>
+                    </div>
+
+                    <!-- Tela de Login do Trabalhador -->
+                    <div id="portal-login-screen" class="hidden neon-card-panel rounded-3xl p-7 sm:p-10 space-y-6 text-center">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-edm-300">Acesso Individual</span>
+                            <button type="button" onclick="startPortalIntroSequence()" class="text-[11px] font-bold text-slate-300 hover:text-white underline cursor-pointer">
+                                Rever Animação do Técnico
+                            </button>
+                        </div>
                         <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-2xl text-white" style="background: var(--neon-color); box-shadow: 0 0 25px var(--neon-glow);">
                             <i class="fa-solid fa-user-lock"></i>
                         </div>
                         <div>
                             <h4 class="text-2xl font-extrabold text-white">Bem-vindo ao Portal do Colaborador</h4>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Insira a sua senha pessoal de 4 dígitos para ver o seu histórico, horas e turnos.</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Insira a sua senha pessoal de 4 dígitos para ver o seu histórico, salários, descontos e turnos.</p>
                         </div>
                         <form onsubmit="verifyWorkerPortalLogin(event)" class="space-y-5 max-w-sm mx-auto">
                             <input type="password" id="worker-portal-login-pass" required maxlength="4" placeholder="••••" class="w-full px-4 py-3.5 bg-slate-950/90 border border-slate-700 rounded-2xl text-center font-mono text-2xl font-extrabold tracking-[1em] text-white focus:outline-none">
-                            <button type="submit" class="w-full py-3.5 rounded-2xl neon-accent-btn text-white font-extrabold text-sm">
+                            <button type="submit" class="w-full py-3.5 rounded-2xl neon-accent-btn text-white font-extrabold text-sm cursor-pointer">
                                 Entrar no Meu Portal
                             </button>
                         </form>
                     </div>
 
+                    <!-- Dashboard do Trabalhador Autenticado -->
                     <div id="portal-dashboard-screen" class="hidden neon-card-panel rounded-3xl p-6 sm:p-8 space-y-6 text-white">
                         <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
                             <div class="flex items-center gap-3">
@@ -795,22 +1129,77 @@
                                 </div>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="printWorkerPortalPDF()" class="px-3.5 py-2 rounded-xl neon-accent-btn text-white text-xs font-bold">
+                                <button type="button" onclick="printWorkerPortalPDF()" class="px-3.5 py-2 rounded-xl neon-accent-btn text-white text-xs font-bold">
                                     <i class="fa-solid fa-print mr-1"></i> Imprimir Ficha
                                 </button>
-                                <button onclick="logoutWorkerPortal()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold hover:bg-rose-500/30 border border-rose-500/30">Sair</button>
+                                <button type="button" onclick="logoutWorkerPortal()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold hover:bg-rose-500/30 border border-rose-500/30">Sair</button>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-3 text-center">
-                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"><span class="text-[10px] text-emerald-400 font-bold uppercase block">Horas Normais</span><div id="portal-stat-norm" class="text-lg font-extrabold text-emerald-300">0h</div></div>
-                            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30"><span class="text-[10px] text-amber-400 font-bold uppercase block">Horas Extras</span><div id="portal-stat-extra" class="text-lg font-extrabold text-amber-300">0h</div></div>
-                            <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30"><span class="text-[10px] text-rose-400 font-bold uppercase block">Atrasos</span><div id="portal-stat-delays" class="text-lg font-extrabold text-rose-300">0</div></div>
+                        <!-- Sub-abas internas do trabalhador -->
+                        <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+                            <button type="button" id="portal-subtab-btn-overview" onclick="setWorkerPortalSubTab('overview')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white transition" style="background: var(--neon-color);">
+                                <i class="fa-solid fa-clock-rotate-left mr-1"></i> Presenças & Turnos
+                            </button>
+                            <button type="button" id="portal-subtab-btn-salary" onclick="setWorkerPortalSubTab('salary')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition">
+                                <i class="fa-solid fa-money-check-dollar mr-1"></i> Salários, Descontos & Histórico
+                            </button>
                         </div>
 
-                        <div>
-                            <h5 class="font-bold text-xs uppercase tracking-wider text-slate-300 mb-2">Seu Histórico de Presenças</h5>
-                            <div id="portal-logs-container" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                        <div id="portal-subtab-overview" class="space-y-6">
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"><span class="text-[10px] text-emerald-400 font-bold uppercase block">Horas Normais</span><div id="portal-stat-norm" class="text-lg font-extrabold text-emerald-300">0h</div></div>
+                                <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30"><span class="text-[10px] text-amber-400 font-bold uppercase block">Horas Extras</span><div id="portal-stat-extra" class="text-lg font-extrabold text-amber-300">0h</div></div>
+                                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30"><span class="text-[10px] text-rose-400 font-bold uppercase block">Atrasos</span><div id="portal-stat-delays" class="text-lg font-extrabold text-rose-300">0</div></div>
+                            </div>
+
+                            <div>
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-slate-300 mb-2">Seu Histórico de Presenças</h5>
+                                <div id="portal-logs-container" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <div id="portal-subtab-salary" class="hidden space-y-5">
+                            <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Estimativa Líquida do Próprio Trabalhador</span>
+                                    <div id="portal-salary-net" class="text-2xl font-extrabold text-white mt-0.5">0 MT</div>
+                                    <p class="text-[11px] text-slate-400">Base + Aumentos/Extras - Descontos (Faltas & Atrasos) - Vales</p>
+                                </div>
+                                <button type="button" onclick="printWorkerSalaryHistoryPDF()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">
+                                    <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Imprimir Extrato Salarial
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase block">Salário Base</span>
+                                    <div id="portal-salary-base" class="text-sm font-extrabold text-white mt-0.5">0 MT</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                                    <span class="text-[10px] text-emerald-400 font-bold uppercase block">Aumentos / Extras</span>
+                                    <div id="portal-salary-bonus" class="text-sm font-extrabold text-emerald-300 mt-0.5">+0 MT</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30">
+                                    <span class="text-[10px] text-rose-400 font-bold uppercase block">Desc. Faltas & Atrasos</span>
+                                    <div id="portal-salary-deductions" class="text-sm font-extrabold text-rose-300 mt-0.5">-0 MT</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+                                    <span class="text-[10px] text-amber-400 font-bold uppercase block">Vales / Adiant.</span>
+                                    <div id="portal-salary-advances" class="text-sm font-extrabold text-amber-300 mt-0.5">-0 MT</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                                    <h6 class="text-xs font-extrabold uppercase tracking-wider text-rose-300">Descontos por Faltas, Atrasos & Vales</h6>
+                                    <div id="portal-deductions-breakdown" class="space-y-2 text-xs text-slate-300 max-h-48 overflow-y-auto pr-1"></div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                                    <h6 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Histórico Completo de Ocorrências & Salários</h6>
+                                    <div id="portal-full-history-list" class="space-y-2 text-xs text-slate-300 max-h-48 overflow-y-auto pr-1"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -830,12 +1219,12 @@
             </div>
             <h3 class="text-xl font-extrabold text-slate-900">Confirmação de Segurança (Exclusivo Chefe)</h3>
             <p class="text-xs text-slate-600">Apenas o chefe pode apagar dados do histórico permanente. Digite a senha de administrador abaixo para confirmar:</p>
-            
+
             <input type="password" id="wipe-confirm-pass" placeholder="Senha de Admin" class="w-full px-4 py-3 border-2 rounded-xl text-center font-bold tracking-widest outline-none focus:border-rose-500">
-            
+
             <div class="grid grid-cols-2 gap-3 pt-2">
-                <button onclick="document.getElementById('modal-wipe-confirm').classList.add('hidden')" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cancelar</button>
-                <button onclick="executeSystemWipeFinal()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow">Confirmar e Apagar</button>
+                <button type="button" onclick="document.getElementById('modal-wipe-confirm').classList.add('hidden')" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cancelar</button>
+                <button type="button" onclick="executeSystemWipeFinal()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow">Confirmar e Apagar</button>
             </div>
         </div>
     </div>
@@ -845,7 +1234,7 @@
         <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 text-center shadow-2xl space-y-4 relative">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                 <h3 class="font-bold text-white text-lg"><i class="fa-solid fa-magnifying-glass-plus text-edm-500 mr-2"></i> Inspeção de Imagem / Foto de Portaria</h3>
-                <button onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center font-bold">
+                <button type="button" onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center font-bold">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -887,18 +1276,18 @@
             </div>
             <h3 class="text-xl font-extrabold text-slate-900">Confirmar Modalidade de Turno</h3>
             <p id="intent-worker-desc" class="text-xs text-slate-600">Selecione como deseja registar a sua entrada:</p>
-            
+
             <div class="grid grid-cols-1 gap-3 pt-2">
-                <button onclick="confirmIntent('normal')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-between shadow">
+                <button type="button" onclick="confirmIntent('normal')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-between shadow">
                     <span><i class="fa-solid fa-user-check mr-2"></i> Turno Normal (07:30 - 15:30)</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
-                <button onclick="confirmIntent('extra')" class="w-full py-3.5 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm flex items-center justify-between shadow">
+                <button type="button" onclick="confirmIntent('extra')" class="w-full py-3.5 px-4 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm flex items-center justify-between shadow">
                     <span><i class="fa-solid fa-bolt mr-2"></i> Serviço Extraordinário / Horas Extras</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
-            <button onclick="closeIntentModal()" class="text-xs text-slate-400 font-semibold pt-2">Cancelar</button>
+            <button type="button" onclick="closeIntentModal()" class="text-xs text-slate-400 font-semibold pt-2">Cancelar</button>
         </div>
     </div>
 
@@ -918,7 +1307,7 @@
                 <div class="h-8 w-px bg-edm-200"></div>
                 <div><span class="block text-[11px] uppercase text-slate-500">Validação</span><span id="welcome-method" class="text-sm font-bold text-edm-700">Biometria Real</span></div>
             </div>
-            <button onclick="closeWelcomeModal()" class="mt-5 w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">Concluir</button>
+            <button type="button" onclick="closeWelcomeModal()" class="mt-5 w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">Concluir</button>
         </div>
     </div>
 
@@ -1017,7 +1406,7 @@
         window.dbSaveJustification = async (obj) => await setDoc(doc(db, "justifications", obj.id), obj);
         window.dbSaveAdvance = async (obj) => await setDoc(doc(db, "salary_advances", obj.id), obj);
         window.dbDeleteAdvance = async (id) => await deleteDoc(doc(db, "salary_advances", id));
-        
+
         window.dbSaveNotice = async (text) => {
             const now = new Date();
             await setDoc(doc(db, "system_settings", "active_notice"), {
@@ -1119,6 +1508,7 @@
         let adminCaptureStream = null;
         let isAiModelsLoaded = false;
         let activeTerminalDate = '';
+        let portalIntroAnimId = null;
 
         function cycleNeonLampColor() {
             neonColorIndex = (neonColorIndex + 1) % NEON_PALETTE.length;
@@ -1127,7 +1517,185 @@
             document.documentElement.style.setProperty('--neon-glow', palette.glow);
         }
 
-        // IMPRIME APENAS O CONTEÚDO DA FICHA / RELATÓRIO (SEM O RESTO DA PÁGINA) + LOGÓTIPO 12.png
+        function stopPortalIntroAnimation() {
+            if (portalIntroAnimId) {
+                cancelAnimationFrame(portalIntroAnimId);
+                portalIntroAnimId = null;
+            }
+        }
+
+        function revealPortalLoginFromIntro() {
+            stopPortalIntroAnimation();
+            document.getElementById('portal-intro-scene').classList.add('hidden');
+            document.getElementById('portal-login-screen').classList.remove('hidden');
+            document.getElementById('portal-dashboard-screen').classList.add('hidden');
+            const passInput = document.getElementById('worker-portal-login-pass');
+            if (passInput) passInput.focus();
+        }
+
+        function skipPortalIntroToLogin() {
+            revealPortalLoginFromIntro();
+        }
+
+        function applyPortalWalkPose(phase, weight) {
+            const rPhase = phase;
+            const lPhase = phase + Math.PI;
+            const rHipAng = Math.sin(rPhase) * 24 * weight;
+            const lHipAng = Math.sin(lPhase) * 24 * weight;
+            const rKneeBend = Math.max(0, Math.cos(rPhase - 0.35)) * 44 * weight;
+            const lKneeBend = Math.max(0, Math.cos(lPhase - 0.35)) * 44 * weight;
+            const rAnkleAng = (-rHipAng * 0.45 - rKneeBend * 0.35) * weight;
+            const lAnkleAng = (-lHipAng * 0.45 - lKneeBend * 0.35) * weight;
+            const lShAng = Math.sin(rPhase) * 18 * weight;
+            const lElAng = (-8 - Math.max(0, Math.sin(rPhase)) * 12) * weight;
+            const rShAng = Math.sin(lPhase) * 9 * weight;
+            const rElAng = (-4 - Math.max(0, Math.sin(lPhase)) * 5) * weight;
+            const bob = -Math.abs(Math.sin(phase)) * 4 * weight;
+
+            document.getElementById('pPelvisAndTorso').setAttribute('transform', `translate(105, ${166 + bob})`);
+            document.getElementById('pRightHip').setAttribute('transform', `translate(105, ${168 + bob}) rotate(${rHipAng})`);
+            document.getElementById('pRightKnee').setAttribute('transform', `translate(0, 48) rotate(${rKneeBend})`);
+            document.getElementById('pRightAnkle').setAttribute('transform', `translate(0, 48) rotate(${rAnkleAng})`);
+            document.getElementById('pLeftHip').setAttribute('transform', `translate(105, ${168 + bob}) rotate(${lHipAng})`);
+            document.getElementById('pLeftKnee').setAttribute('transform', `translate(0, 48) rotate(${lKneeBend})`);
+            document.getElementById('pLeftAnkle').setAttribute('transform', `translate(0, 48) rotate(${lAnkleAng})`);
+            document.getElementById('pLeftShoulder').setAttribute('transform', `translate(105, ${102 + bob}) rotate(${lShAng})`);
+            document.getElementById('pLeftElbow').setAttribute('transform', `translate(0, 29) rotate(${lElAng})`);
+            document.getElementById('pRightShoulder').setAttribute('transform', `translate(105, ${102 + bob}) rotate(${rShAng})`);
+            document.getElementById('pRightElbow').setAttribute('transform', `translate(0, 29) rotate(${rElAng})`);
+            document.getElementById('pHandBriefcase').setAttribute('transform', `translate(0, 34) rotate(${-(rShAng + rElAng) * 0.65})`);
+        }
+
+        function applyPortalCrouchPose(crouch, reach) {
+            const c = crouch < 0.5 ? 4 * crouch * crouch * crouch : 1 - Math.pow(-2 * crouch + 2, 3) / 2;
+            const dropY = c * 44;
+            const hipFlex = -c * 56;
+            const kneeFlex = c * 102;
+            const ankleFlex = -c * 46;
+            const lean = c * 22;
+
+            document.getElementById('pPelvisAndTorso').setAttribute('transform', `translate(105, ${166 + dropY}) rotate(${lean})`);
+            document.getElementById('pHeadGroup').setAttribute('transform', `translate(0, -80) rotate(${-lean * 0.5})`);
+            document.getElementById('pRightHip').setAttribute('transform', `translate(105, ${168 + dropY}) rotate(${hipFlex})`);
+            document.getElementById('pRightKnee').setAttribute('transform', `translate(0, 48) rotate(${kneeFlex})`);
+            document.getElementById('pRightAnkle').setAttribute('transform', `translate(0, 48) rotate(${ankleFlex})`);
+            document.getElementById('pLeftHip').setAttribute('transform', `translate(105, ${168 + dropY}) rotate(${hipFlex + 5})`);
+            document.getElementById('pLeftKnee').setAttribute('transform', `translate(0, 48) rotate(${kneeFlex - 4})`);
+            document.getElementById('pLeftAnkle').setAttribute('transform', `translate(0, 48) rotate(${ankleFlex - 2})`);
+            document.getElementById('pRightShoulder').setAttribute('transform', `translate(105, ${102 + dropY * 0.9}) rotate(${-c * 32 - reach * 15})`);
+            document.getElementById('pRightElbow').setAttribute('transform', `translate(0, 29) rotate(${-c * 14 - reach * 20})`);
+        }
+
+        function startPortalIntroSequence() {
+            stopPortalIntroAnimation();
+            const scene = document.getElementById('portal-intro-scene');
+            const loginScreen = document.getElementById('portal-login-screen');
+            const dashScreen = document.getElementById('portal-dashboard-screen');
+            const techPos = document.getElementById('portalTechPos');
+            const sideGrp = document.getElementById('portalSideProfileGroup');
+            const frontGrp = document.getElementById('portalFrontFacingGroup');
+            const briefcaseEl = document.getElementById('portalGroundBriefcase');
+            const handBrief = document.getElementById('pHandBriefcase');
+            const lidEl = document.getElementById('portalLaptopLid');
+            const handEl = document.getElementById('portalTypingHand');
+            const statusEl = document.getElementById('portal-intro-status');
+
+            scene.classList.remove('hidden');
+            loginScreen.classList.add('hidden');
+            dashScreen.classList.add('hidden');
+
+            sideGrp.style.opacity = '1';
+            sideGrp.setAttribute('transform', 'translate(0, 0) scale(1, 1)');
+            frontGrp.style.opacity = '0';
+            frontGrp.setAttribute('transform', 'translate(0, 0) scale(1, 1)');
+            handBrief.style.opacity = '1';
+            lidEl.setAttribute('transform', 'translate(-14, 4) scale(1, 0.15)');
+            briefcaseEl.classList.remove('visible', 'opened', 'laptop-taken');
+            if (statusEl) statusEl.textContent = 'Técnico de EPI EDM a caminhar...';
+
+            const area = document.getElementById('portal-intro-canvas-area');
+            const width = Math.max(300, area ? area.clientWidth : 480);
+            const startX = -140;
+            const stopX = Math.max(12, Math.min(width * 0.22, width - 225));
+            const walkDist = stopX - startX;
+            briefcaseEl.style.left = `${stopX + 115}px`;
+
+            let t0 = null;
+            let dropped = false, opened = false, taken = false, frontDone = false;
+
+            function step(ts) {
+                if (!t0) t0 = ts;
+                const el = ts - t0;
+
+                if (el <= 2600) {
+                    const p = el / 2600;
+                    const x = startX + walkDist * p;
+                    techPos.style.transform = `translateX(${x}px)`;
+                    applyPortalWalkPose(((x - startX) / 52) * Math.PI, p > 0.85 ? 1 - (p - 0.85) / 0.15 : 1);
+                } else if (el <= 3300) {
+                    const p = (el - 2600) / 700;
+                    applyPortalCrouchPose(p, 0);
+                    if (p >= 0.85 && !dropped) {
+                        dropped = true;
+                        handBrief.style.opacity = '0';
+                        briefcaseEl.classList.add('visible');
+                        if (statusEl) statusEl.textContent = 'Pousando e abrindo a maleta...';
+                    }
+                } else if (el <= 3800) {
+                    const p = (el - 3300) / 500;
+                    applyPortalCrouchPose(1, Math.sin(p * Math.PI) * 0.75);
+                    if (p >= 0.3 && !opened) {
+                        opened = true;
+                        briefcaseEl.classList.add('opened');
+                    }
+                } else if (el <= 4300) {
+                    const p = (el - 3800) / 500;
+                    applyPortalCrouchPose(1, Math.sin(p * Math.PI) * 0.6);
+                    if (p >= 0.4 && !taken) {
+                        taken = true;
+                        briefcaseEl.classList.add('laptop-taken');
+                        if (statusEl) statusEl.textContent = 'Pegando o laptop e virando de frente...';
+                    }
+                } else if (el <= 5000) {
+                    const rawP = Math.min(1, Math.max(0, (el - 4300) / 700));
+                    const p = rawP < 0.5 ? 4 * rawP * rawP * rawP : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
+                    applyPortalCrouchPose(1 - p, 0);
+                    if (p < 0.5) {
+                        const sp = p / 0.5;
+                        const sx = 1 + (0.25 - 1) * sp;
+                        sideGrp.style.opacity = `${1 - sp * 0.3}`;
+                        sideGrp.setAttribute('transform', `translate(${108 * (1 - sx)}, 0) scale(${sx}, 1)`);
+                    } else {
+                        const sp = (p - 0.5) / 0.5;
+                        const sx = 0.25 + (1 - 0.25) * sp;
+                        sideGrp.style.opacity = '0';
+                        frontGrp.style.opacity = `${0.7 + sp * 0.3}`;
+                        frontGrp.setAttribute('transform', `translate(${110 * (1 - sx)}, 0) scale(${sx}, 1)`);
+                    }
+                } else if (el <= 5650) {
+                    if (!frontDone) {
+                        frontDone = true;
+                        sideGrp.style.opacity = '0';
+                        frontGrp.style.opacity = '1';
+                        frontGrp.setAttribute('transform', 'translate(0, 0) scale(1, 1)');
+                        if (statusEl) statusEl.textContent = 'A ligar o laptop para abrir o login...';
+                    }
+                    const rawP = Math.min(1, Math.max(0, (el - 5000) / 650));
+                    const p = rawP < 0.5 ? 4 * rawP * rawP * rawP : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
+                    const lidScale = 0.15 + (1 - 0.15) * p;
+                    lidEl.setAttribute('transform', `translate(-14, 4) scale(1, ${lidScale})`);
+                    handEl.setAttribute('transform', `translate(-18, ${6 + Math.sin(p * Math.PI * 3) * 1.4})`);
+                } else {
+                    revealPortalLoginFromIntro();
+                    return;
+                }
+
+                portalIntroAnimId = requestAnimationFrame(step);
+            }
+
+            portalIntroAnimId = requestAnimationFrame(step);
+        }
+
         function printIsolatedFiche(innerHtml, docTitle = 'Ficha MAGUÊZI,SA') {
             const printZone = document.getElementById('printable-fiche-zone');
             const prevTitle = document.title;
@@ -1266,15 +1834,159 @@
 
         // PORTAL DO TRABALHADOR EM TELA CHEIA
         function openWorkerLoginModal() {
-            document.getElementById('portal-login-screen').classList.remove('hidden');
-            document.getElementById('portal-dashboard-screen').classList.add('hidden');
-            document.getElementById('worker-portal-login-pass').value = '';
             document.getElementById('modal-worker-portal').classList.remove('hidden');
+            startPortalIntroSequence();
         }
 
         function closeWorkerPortalModal() {
+            stopPortalIntroAnimation();
             document.getElementById('modal-worker-portal').classList.add('hidden');
         }
+
+        function setWorkerPortalSubTab(tabName) {
+            const overviewPanel = document.getElementById('portal-subtab-overview');
+            const salaryPanel = document.getElementById('portal-subtab-salary');
+            const btnOverview = document.getElementById('portal-subtab-btn-overview');
+            const btnSalary = document.getElementById('portal-subtab-btn-salary');
+            const activeColor = getComputedStyle(document.documentElement).getPropertyValue('--neon-color').trim() || '#F26522';
+
+            if (tabName === 'salary') {
+                overviewPanel.classList.add('hidden');
+                salaryPanel.classList.remove('hidden');
+                btnSalary.style.background = activeColor;
+                btnSalary.style.color = '#ffffff';
+                btnOverview.style.background = '#0F172A';
+                btnOverview.style.color = '#CBD5E1';
+                if (authenticatedWorker) renderWorkerSalaryAndHistorySubTab(authenticatedWorker);
+            } else {
+                salaryPanel.classList.add('hidden');
+                overviewPanel.classList.remove('hidden');
+                btnOverview.style.background = activeColor;
+                btnOverview.style.color = '#ffffff';
+                btnSalary.style.background = '#0F172A';
+                btnSalary.style.color = '#CBD5E1';
+            }
+        }
+
+        function computeWorkerSalaryBreakdown(w) {
+            const baseSalary = Number(w.salary || 0);
+            const logs = window.getLogs().filter(l => l.workerId === w.id).sort((a, b) => b.date.localeCompare(a.date));
+            const advances = window.getAdvances().filter(a => a.workerId === w.id);
+            const justifications = window.getJustifications().filter(j => j.workerId === w.id);
+
+            const totalAdvances = advances.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            const totalDelayMins = logs.reduce((sum, l) => sum + Number(l.delayMins || 0), 0);
+            const totalExtraHours = logs.reduce((sum, l) => sum + Number(l.extraHours || 0), 0);
+
+            const hourlyRate = baseSalary > 0 ? baseSalary / 176 : 0;
+            const dailyRate = baseSalary > 0 ? baseSalary / 22 : 0;
+
+            const extraBonus = totalExtraHours * hourlyRate * 1.5;
+            const delayDeduction = (totalDelayMins / 60) * hourlyRate;
+
+            const workedOrJustifiedDays = new Set([
+                ...logs.map(l => l.date),
+                ...justifications.map(j => j.date)
+            ]).size;
+            const estimatedAbsences = w.statusMode === 'active' ? Math.max(0, 22 - workedOrJustifiedDays) : 0;
+            const absenceDeduction = estimatedAbsences * dailyRate;
+
+            const totalDeductions = delayDeduction + absenceDeduction;
+            const netSalary = Math.max(0, baseSalary + extraBonus - totalDeductions - totalAdvances);
+
+            return {
+                baseSalary,
+                logs,
+                advances,
+                justifications,
+                totalAdvances,
+                totalDelayMins,
+                totalExtraHours,
+                extraBonus,
+                delayDeduction,
+                estimatedAbsences,
+                absenceDeduction,
+                totalDeductions,
+                netSalary
+            };
+        }
+
+        function renderWorkerSalaryAndHistorySubTab(w) {
+            const calc = computeWorkerSalaryBreakdown(w);
+            document.getElementById('portal-salary-net').textContent = Math.round(calc.netSalary).toLocaleString('pt-PT') + ' MT';
+            document.getElementById('portal-salary-base').textContent = Math.round(calc.baseSalary).toLocaleString('pt-PT') + ' MT';
+            document.getElementById('portal-salary-bonus').textContent = '+' + Math.round(calc.extraBonus).toLocaleString('pt-PT') + ' MT';
+            document.getElementById('portal-salary-deductions').textContent = '-' + Math.round(calc.totalDeductions).toLocaleString('pt-PT') + ' MT';
+            document.getElementById('portal-salary-advances').textContent = '-' + Math.round(calc.totalAdvances).toLocaleString('pt-PT') + ' MT';
+
+            const dedList = document.getElementById('portal-deductions-breakdown');
+            const items = [];
+            if (calc.totalDelayMins > 0) {
+                items.push(`<div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex justify-between"><span>Atrasos (${calc.totalDelayMins} min)</span><strong class="text-rose-300">-${Math.round(calc.delayDeduction).toLocaleString('pt-PT')} MT</strong></div>`);
+            }
+            if (calc.estimatedAbsences > 0) {
+                items.push(`<div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex justify-between"><span>Faltas não justificadas (${calc.estimatedAbsences}d)</span><strong class="text-rose-300">-${Math.round(calc.absenceDeduction).toLocaleString('pt-PT')} MT</strong></div>`);
+            }
+            calc.advances.forEach(a => {
+                items.push(`<div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex justify-between"><span>Vale (${a.dateStr}): ${a.note}</span><strong class="text-amber-300">-${Number(a.amount || 0).toLocaleString('pt-PT')} MT</strong></div>`);
+            });
+            dedList.innerHTML = items.join('') || '<p class="text-slate-400 text-center py-4">Sem descontos ou vales registados.</p>';
+
+            const histList = document.getElementById('portal-full-history-list');
+            const histRows = calc.logs.map(l => {
+                const extraVal = Number(l.extraHours || 0);
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex justify-between items-center gap-2">
+                        <div>
+                            <div class="font-bold text-white">${l.date} • ${l.intent === 'extra' ? 'Extra/Aumento' : 'Normal'}</div>
+                            <div class="text-[11px] text-slate-400 font-mono">${l.checkIn} → ${l.checkOut || 'Em Curso'} | Extras: ${extraVal}h</div>
+                        </div>
+                        <span class="text-[11px] font-bold ${l.delayMins > 0 ? 'text-rose-300' : 'text-emerald-300'}">${l.delayMins > 0 ? '-' + l.delayMins + 'm' : 'OK'}</span>
+                    </div>
+                `;
+            });
+            histList.innerHTML = histRows.join('') || '<p class="text-slate-400 text-center py-4">Nenhum histórico registado ainda.</p>';
+        }
+
+        window.printWorkerSalaryHistoryPDF = function() {
+            if (!authenticatedWorker) return;
+            const w = authenticatedWorker;
+            const calc = computeWorkerSalaryBreakdown(w);
+            const html = `
+                <div style="margin-bottom: 16px;">
+                    <h3 style="margin: 0; font-size: 16px;">Extrato Salarial & Histórico — ${w.name}</h3>
+                    <p style="margin: 4px 0 0; font-size: 12px; color: #475569;"><strong>Cargo:</strong> ${w.role}</p>
+                </div>
+                <div style="background: #fff8f2; border: 2px solid #fed7aa; padding: 14px; border-radius: 10px; margin-bottom: 16px; font-size: 12px;">
+                    <div><strong>Salário Base:</strong> ${Math.round(calc.baseSalary).toLocaleString('pt-PT')} MT</div>
+                    <div><strong>Aumentos / Horas Extras:</strong> +${Math.round(calc.extraBonus).toLocaleString('pt-PT')} MT</div>
+                    <div><strong>Descontos (Faltas & Atrasos):</strong> -${Math.round(calc.totalDeductions).toLocaleString('pt-PT')} MT</div>
+                    <div><strong>Vales / Adiantamentos:</strong> -${Math.round(calc.totalAdvances).toLocaleString('pt-PT')} MT</div>
+                    <div style="margin-top: 8px; font-size: 15px;"><strong>Líquido Estimado:</strong> ${Math.round(calc.netSalary).toLocaleString('pt-PT')} MT</div>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                    <thead>
+                        <tr style="background: #f1f5f9;">
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Data</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Regime</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Entrada → Saída</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Atraso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${calc.logs.map(l => `
+                            <tr>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.date}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn} → ${l.checkOut || 'Em Curso'}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins || 0} min</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            printIsolatedFiche(html, `Extrato Salarial - ${w.name}`);
+        };
 
         function verifyWorkerPortalLogin(e) {
             e.preventDefault();
@@ -1288,8 +2000,10 @@
             }
 
             authenticatedWorker = worker;
+            document.getElementById('portal-intro-scene').classList.add('hidden');
             document.getElementById('portal-login-screen').classList.add('hidden');
             document.getElementById('portal-dashboard-screen').classList.remove('hidden');
+            setWorkerPortalSubTab('overview');
             renderWorkerPortalDashboard(worker);
             showToast(`Bem-vindo, ${worker.name}!`);
         }
@@ -1304,7 +2018,8 @@
             document.getElementById('portal-worker-photo').src = w.photo;
             document.getElementById('portal-worker-name').textContent = w.name;
             document.getElementById('portal-worker-role').textContent = w.role;
-            
+            renderWorkerSalaryAndHistorySubTab(w);
+
             const badge = document.getElementById('portal-worker-status-badge');
             if (w.statusMode === 'vacation') {
                 badge.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
@@ -1408,10 +2123,10 @@
         async function captureWorkerFaceLive() {
             const video = document.getElementById('admin-capture-video');
             const statusEl = document.getElementById('biometric-extraction-status');
-            
+
             showToast('🔍 A mapear 128 pontos biométricos do rosto...');
             const descriptor = await extractDescriptorFromImageElement(video);
-            
+
             if (!descriptor) {
                 showToast('❌ Nenhum rosto nítido detetado! Enquadre o rosto.');
                 return;
@@ -1421,10 +2136,10 @@
             canvas.width = video.videoWidth || 320;
             canvas.height = video.videoHeight || 240;
             canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-            
+
             currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.9);
             currentFaceDescriptor = descriptor;
-            
+
             document.getElementById('worker-photo-preview').src = currentPhotoBase64;
             statusEl.innerHTML = '<span class="text-emerald-700"><i class="fa-solid fa-circle-check"></i> Biometria Gerada!</span>';
             closeAdminFaceCaptureModal();
@@ -1439,7 +2154,7 @@
                 currentPhotoBase64 = evt.target.result;
                 const previewImg = document.getElementById('worker-photo-preview');
                 previewImg.src = currentPhotoBase64;
-                
+
                 previewImg.onload = async () => {
                     const statusEl = document.getElementById('biometric-extraction-status');
                     statusEl.textContent = 'A extrair pontos biométricos...';
@@ -1485,7 +2200,7 @@
 
             feedbackEl.textContent = 'A procurar rosto humano...';
             const video = document.getElementById('terminal-video');
-            
+
             const liveDetection = await faceapi
                 .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.55 }))
                 .withFaceLandmarks()
@@ -1717,7 +2432,7 @@
             document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.admin-tab-btn').forEach(b => b.className = 'admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap');
             document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
-            
+
             if (tab === 'wipe') {
                 document.getElementById(`tab-btn-wipe`).className = 'admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-600 text-white shadow-sm whitespace-nowrap';
             } else {
@@ -1737,7 +2452,7 @@
             const workers = window.getWorkers();
             const dateVal = document.getElementById('filter-log-date')?.value || getTodayDateString();
             const logs = window.getLogs().filter(l => l.date === dateVal);
-            
+
             const totalEl = document.getElementById('stat-total-workers');
             if (!totalEl) return;
             totalEl.textContent = workers.length;
@@ -1745,7 +2460,7 @@
             document.getElementById('stat-present-today').textContent = presentIds.size;
             document.getElementById('stat-absent-today').textContent = Math.max(0, workers.length - presentIds.size);
             document.getElementById('stat-avg-score').textContent = (workers.length > 0 ? Math.round((presentIds.size / workers.length) * 100) : 0) + '%';
-            
+
             document.getElementById('dashboard-logs-table').innerHTML = workers.map(w => {
                 const wLogs = logs.filter(l => l.workerId === w.id);
                 return `
@@ -1838,7 +2553,6 @@
 
         async function deleteWorker(id) {
             if (!isAdminAuthenticated) { showToast('🚫 Apenas o chefe pode remover colaboradores.'); return; }
-            if (!confirm('Remover este colaborador?')) return;
             await window.dbDeleteWorker(id);
             showToast('Colaborador removido.');
         }
@@ -1856,8 +2570,8 @@
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="editWorker('${w.id}')" class="px-3 py-1 bg-white border text-xs font-bold rounded-lg">Editar</button>
-                        <button onclick="deleteWorker('${w.id}')" class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-lg">Remover</button>
+                        <button type="button" onclick="editWorker('${w.id}')" class="px-3 py-1 bg-white border text-xs font-bold rounded-lg">Editar</button>
+                        <button type="button" onclick="deleteWorker('${w.id}')" class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-lg">Remover</button>
                     </div>
                 </div>
             `).join('') || '<p class="text-xs text-slate-400 text-center py-4">Nenhum colaborador.</p>';
@@ -2057,7 +2771,7 @@
                         <p class="font-bold text-slate-800">${a.workerName} • ${Number(a.amount).toLocaleString('pt-PT')} MT</p>
                         <p class="text-[10px] text-slate-500">${a.dateStr} — ${a.note}</p>
                     </div>
-                    <button onclick="window.dbDeleteAdvance('${a.id}')" class="text-rose-600 hover:text-rose-800 px-2 py-1 font-bold" title="Remover"><i class="fa-solid fa-trash"></i></button>
+                    <button type="button" onclick="window.dbDeleteAdvance('${a.id}')" class="text-rose-600 hover:text-rose-800 px-2 py-1 font-bold" title="Remover"><i class="fa-solid fa-trash"></i></button>
                 </div>
             `).join('') || '<p class="text-xs text-slate-400 text-center py-2">Nenhum vale registado.</p>';
         };
@@ -2125,7 +2839,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span class="font-bold ${l.delayMins > 0 ? 'text-rose-600' : 'text-emerald-600'}">${l.delayMins > 0 ? 'Atraso '+l.delayMins+'m' : 'Pontual'}</span>
-                                        ${includeDeleteButton ? `<button onclick="deleteSingleLogByAdmin('${l.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Apagar registo (Exclusivo Chefe)"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                                        ${includeDeleteButton ? `<button type="button" onclick="deleteSingleLogByAdmin('${l.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Apagar registo (Exclusivo Chefe)"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                                     </div>
                                 </div>
                             `).join('') || '<p class="text-xs text-slate-400">Nenhum registo.</p>'}
@@ -2135,7 +2849,7 @@
                     <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-3">
                         <h5 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-shield-halved mr-1 text-edm-600"></i> Justificações & Comprovativos</h5>
                         <div class="space-y-2 max-h-72 overflow-y-auto">
-                            ${justs.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center"><span>${j.date}: ${j.reason}</span>${j.proofImage ? '<button onclick="openZoomImage(\''+j.proofImage+'\')" class="px-2 py-1 bg-edm-600 text-white rounded font-bold">Ver Comprovativo</button>' : ''}</div>`).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
+                            ${justs.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center"><span>${j.date}: ${j.reason}</span>${j.proofImage ? '<button type="button" onclick="openZoomImage(\''+j.proofImage+'\')" class="px-2 py-1 bg-edm-600 text-white rounded font-bold">Ver Comprovativo</button>' : ''}</div>`).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
                         </div>
                     </div>
                 </div>
@@ -2366,7 +3080,7 @@
 
             document.getElementById('modal-wipe-confirm').classList.add('hidden');
             showToast('🧹 A limpar todos os registos do sistema...');
-            
+
             try {
                 await window.wipeEntireSystemDatabase();
                 await window.logSystemEvent('SISTEMA', 'Reset Total pelo Chefe', 'O histórico geral foi limpo e reiniciado do zero pelo administrador.', 'Alberto');
