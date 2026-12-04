@@ -354,6 +354,7 @@
                 <button type="button" onclick="setAdminTab('history')" id="tab-btn-history" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">6. Histórico Geral & Ficha 360º</button>
                 <button type="button" onclick="setAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap">7. Relatórios em Ficha (Foto)</button>
                 <button type="button" onclick="setAdminTab('wipe')" id="tab-btn-wipe" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 8. Limpar Sistema (Zerar)</button>
+                <button type="button" onclick="setAdminTab('portal_rh')" id="tab-btn-portal_rh" class="admin-tab-btn px-4 py-3 rounded-xl font-semibold text-sm bg-white text-slate-600 border whitespace-nowrap"><i class="fa-solid fa-folder-open mr-1 text-edm-600"></i> 9. Ficha, Ausências & Férias</button>
             </div>
 
             <!-- ABA 1: DASHBOARD -->
@@ -747,6 +748,194 @@
                     <button type="button" onclick="executeSystemWipeStep1()" class="py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md inline-flex items-center gap-2">
                         <i class="fa-solid fa-trash-can"></i> Iniciar Limpeza Geral Definitiva
                     </button>
+                </div>
+            </div>
+
+            <!-- ABA 9: FICHA PESSOAL, CONTACTOS, AUSÊNCIAS & FÉRIAS (CAMPOS OPCIONAIS) -->
+            <div id="admin-tab-portal_rh" class="admin-tab-content hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 border border-edm-200 shadow-sm space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4">
+                        <div>
+                            <h3 class="font-extrabold text-xl text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-edm-600"></i> Ficha Pessoal, Contactos, Ausências &amp; Férias
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Preenchimento flexível: podes guardar mesmo que preenchas apenas parte dos campos. O trabalhador vê tudo em modo de leitura.
+                            </p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-edm-50 border border-edm-200 text-edm-700 text-xs font-bold">
+                            Campos Opcionais
+                        </span>
+                    </div>
+
+                    <!-- Identificação base do perfil -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-2xl border">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Selecionar Colaborador</label>
+                            <select id="rh-worker-select" onchange="loadPortalProfileToAdminForm()" class="w-full px-3 py-2 border rounded-xl text-sm bg-white font-semibold">
+                                <option value="">-- Novo / Manual --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Nome Completo</label>
+                            <input type="text" id="rh-nome" placeholder="Ex: Francisca Sara Pereira da Silva" class="w-full px-3 py-2 border rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Senha Portal (4 dígitos)</label>
+                            <input type="text" id="rh-portal-pass" maxlength="4" placeholder="Ex: 5678" class="w-full px-3 py-2 border rounded-xl text-sm bg-white font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Departamento</label>
+                            <input type="text" id="rh-departamento" placeholder="Ex: ASC Boane Comercial" class="w-full px-3 py-2 border rounded-xl text-sm bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Sub-abas da gestão do chefe -->
+                    <div class="flex flex-wrap gap-2 border-b pb-3">
+                        <button type="button" id="rh-subbtn-resumo" onclick="setRhSubTab('resumo')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-edm-600 text-white">Resumo &amp; Horário</button>
+                        <button type="button" id="rh-subbtn-ficha" onclick="setRhSubTab('ficha')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Ficha Pessoal</button>
+                        <button type="button" id="rh-subbtn-contactos" onclick="setRhSubTab('contactos')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Contactos</button>
+                        <button type="button" id="rh-subbtn-ausencias" onclick="setRhSubTab('ausencias')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Ausências</button>
+                        <button type="button" id="rh-subbtn-ferias" onclick="setRhSubTab('ferias')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Férias</button>
+                    </div>
+
+                    <!-- Sub-aba: Resumo & Horário -->
+                    <div id="rh-subpanel-resumo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Assiduidade Mensal</label>
+                            <input type="text" id="rh-assiduidade" placeholder="Ex: 100% (24h)" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Cumprimento de Horário</label>
+                            <input type="text" id="rh-pontualidade" placeholder="Ex: 100%" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Horário Semanal / Observações</label>
+                            <input type="text" id="rh-horario-semanal" placeholder="Ex: Horário Normal 07:30 - 15:30" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Data de Aniversário</label>
+                            <input type="text" id="rh-aniversario" placeholder="Ex: 14/08" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Saldo de Férias (dias)</label>
+                            <input type="text" id="rh-saldo-ferias" placeholder="Ex: 30" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Férias Marcadas / Aprovadas</label>
+                            <input type="text" id="rh-ferias-resumo" placeholder="Ex: 0 marcadas / 0 aprovadas" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Sub-aba: Ficha Pessoal -->
+                    <div id="rh-subpanel-ficha" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Número de Funcionário / BI</label>
+                            <input type="text" id="rh-doc-id" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Validade do Documento</label>
+                            <input type="text" id="rh-doc-validade" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Data de Admissão / Saída</label>
+                            <input type="text" id="rh-admissao" placeholder="Ex: 10/11/2025" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">NIF / NISS / INSS</label>
+                            <input type="text" id="rh-nif" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">NIB / Dados Bancários</label>
+                            <input type="text" id="rh-nib" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Habilitações / Carta / Emergência</label>
+                            <input type="text" id="rh-extra-ficha" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Sub-aba: Contactos -->
+                    <div id="rh-subpanel-contactos" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Telefone / Telemóvel</label>
+                            <input type="text" id="rh-telefone" placeholder="Ex: 829993276" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">E-mail</label>
+                            <input type="text" id="rh-email" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Morada / Localidade</label>
+                            <input type="text" id="rh-morada" placeholder="Opcional" class="w-full px-3 py-2 border rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Sub-aba: Ausências -->
+                    <div id="rh-subpanel-ausencias" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Tipo de Ausência</label>
+                                <select id="rh-aus-tipo" class="w-full px-3 py-2 border rounded-xl text-sm bg-slate-50">
+                                    <option value="">-- Sem lançar nova --</option>
+                                    <option value="Falta injustificada">Falta injustificada</option>
+                                    <option value="Outra justificação / comprovativo válido">Outra justificação / comprovativo válido</option>
+                                    <option value="Dispensa / Transferência">Dispensa / Transferência</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Data de Início</label>
+                                <input type="text" id="rh-aus-inicio" placeholder="Ex: 16/10/2026 07:30" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Data de Fim</label>
+                                <input type="text" id="rh-aus-fim" placeholder="Ex: 16/10/2026 15:30" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Aprovação / Detalhes / Anexo</label>
+                                <input type="text" id="rh-aus-detalhe" placeholder="Ex: Aprovada • Com anexo" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            </div>
+                        </div>
+                        <div id="rh-ausencias-preview-list" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <!-- Sub-aba: Férias -->
+                    <div id="rh-subpanel-ferias" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Ano de Referência</label>
+                                <input type="text" id="rh-fer-ano" placeholder="Ex: 2026" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Período / Datas</label>
+                                <input type="text" id="rh-fer-periodo" placeholder="Ex: 14/12/2026 a 23/12/2026" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Estado / Legenda</label>
+                                <select id="rh-fer-estado" class="w-full px-3 py-2 border rounded-xl text-sm bg-slate-50">
+                                    <option value="">-- Sem lançar nova --</option>
+                                    <option value="Férias aprovadas">Férias aprovadas</option>
+                                    <option value="Férias marcadas / Em aprovação">Férias marcadas / Em aprovação</option>
+                                    <option value="Parcial (manhã / tarde)">Parcial (manhã / tarde)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="button" onclick="stageVacationEntryInAdmin()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow">
+                                    <i class="fa-solid fa-calendar-plus mr-1"></i> Marcar Férias
+                                </button>
+                            </div>
+                        </div>
+                        <div id="rh-ferias-preview-list" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2 border-t">
+                        <button type="button" onclick="savePortalProfileFromAdmin()" class="py-3 px-6 rounded-xl bg-edm-600 hover:bg-edm-700 text-white font-bold text-sm shadow cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar Registo (Mesmo Parcial)
+                        </button>
+                        <button type="button" onclick="clearPortalProfileForm()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+                            Limpar Campos
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1144,6 +1333,9 @@
                             <button type="button" id="portal-subtab-btn-salary" onclick="setWorkerPortalSubTab('salary')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition">
                                 <i class="fa-solid fa-money-check-dollar mr-1"></i> Salários, Descontos & Histórico
                             </button>
+                            <button type="button" id="portal-subtab-btn-dossier" onclick="setWorkerPortalSubTab('dossier')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition">
+                                <i class="fa-solid fa-eye mr-1"></i> Ficha, Ausências &amp; Férias (Leitura)
+                            </button>
                         </div>
 
                         <div id="portal-subtab-overview" class="space-y-6">
@@ -1200,6 +1392,17 @@
                                     <div id="portal-full-history-list" class="space-y-2 text-xs text-slate-300 max-h-48 overflow-y-auto pr-1"></div>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Sub-aba somente leitura da ficha, contactos, ausências e férias -->
+                        <div id="portal-subtab-dossier" class="hidden space-y-4">
+                            <div class="flex items-center justify-between bg-slate-950/85 px-4 py-2.5 rounded-2xl border border-slate-800">
+                                <span class="text-xs font-bold text-slate-300">Dados Registados pela Chefia</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider border border-slate-700">
+                                    <i class="fa-solid fa-lock mr-1"></i> Modo Leitura (Read-Only)
+                                </span>
+                            </div>
+                            <div id="portal-readonly-dossier-body" class="space-y-4 text-xs"></div>
                         </div>
                     </div>
                 </div>
@@ -1357,8 +1560,24 @@
         let stateJustifications = [];
         let stateHistory = [];
         let stateAdvances = [];
+        let statePortalProfiles = [];
         let stateNotice = null;
         let stateRemoteAdminPassword = null;
+
+        function loadLocalPortalProfilesFallback() {
+            try {
+                const raw = localStorage.getItem("maguezi_portal_profiles_v1");
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalPortalProfilesFallback(list) {
+            try {
+                localStorage.setItem("maguezi_portal_profiles_v1", JSON.stringify(list));
+            } catch (e) {}
+        }
 
         onSnapshot(collection(db, "workers"), (snapshot) => {
             stateWorkers = snapshot.docs.map(d => d.data());
@@ -1385,6 +1604,13 @@
             refreshAllUI();
         });
 
+        onSnapshot(collection(db, "portal_profiles"), (snapshot) => {
+            const cloudList = snapshot.docs.map(d => d.data());
+            statePortalProfiles = cloudList;
+            saveLocalPortalProfilesFallback(cloudList);
+            refreshAllUI();
+        });
+
         onSnapshot(collection(db, "system_settings"), (snapshot) => {
             const noticeDoc = snapshot.docs.find(d => d.id === "active_notice");
             stateNotice = noticeDoc ? noticeDoc.data() : null;
@@ -1406,6 +1632,16 @@
         window.dbSaveJustification = async (obj) => await setDoc(doc(db, "justifications", obj.id), obj);
         window.dbSaveAdvance = async (obj) => await setDoc(doc(db, "salary_advances", obj.id), obj);
         window.dbDeleteAdvance = async (id) => await deleteDoc(doc(db, "salary_advances", id));
+
+        window.dbSavePortalProfile = async (obj) => {
+            const current = statePortalProfiles.length ? [...statePortalProfiles] : loadLocalPortalProfilesFallback();
+            const idx = current.findIndex(item => item.id === obj.id);
+            if (idx >= 0) current[idx] = obj;
+            else current.push(obj);
+            statePortalProfiles = current;
+            saveLocalPortalProfilesFallback(current);
+            await setDoc(doc(db, "portal_profiles", obj.id), obj, { merge: true });
+        };
 
         window.dbSaveNotice = async (text) => {
             const now = new Date();
@@ -1448,6 +1684,7 @@
         window.getJustifications = () => stateJustifications;
         window.getHistory = () => stateHistory;
         window.getAdvances = () => stateAdvances;
+        window.getPortalProfiles = () => statePortalProfiles.length ? statePortalProfiles : loadLocalPortalProfilesFallback();
 
         function updateNoticeBannerUI() {
             const banner = document.getElementById('terminal-notice-banner');
@@ -1471,6 +1708,8 @@
             if (typeof window.populateAdminDossierSelect === 'function') window.populateAdminDossierSelect();
             if (typeof window.renderGlobalAuditHistory === 'function') window.renderGlobalAuditHistory();
             if (typeof window.populateExportWorkerSelect === 'function') window.populateExportWorkerSelect();
+            if (typeof window.populateRhWorkerSelect === 'function') window.populateRhWorkerSelect();
+            if (typeof window.refreshReadOnlyDossierIfOpen === 'function') window.refreshReadOnlyDossierIfOpen();
         }
     </script>
 
@@ -1509,6 +1748,7 @@
         let isAiModelsLoaded = false;
         let activeTerminalDate = '';
         let portalIntroAnimId = null;
+        let stagedVacationsAdmin = [];
 
         function cycleNeonLampColor() {
             neonColorIndex = (neonColorIndex + 1) % NEON_PALETTE.length;
@@ -1751,6 +1991,7 @@
             startLiveClock();
             startTerminalCamera();
             loadFaceApiModels();
+            if (typeof window.populateRhWorkerSelect === 'function') window.populateRhWorkerSelect();
         }
 
         function syncDateInputsToToday(todayStr) {
@@ -1843,28 +2084,132 @@
             document.getElementById('modal-worker-portal').classList.add('hidden');
         }
 
+        function findPortalProfileForWorker(worker) {
+            if (!worker || typeof window.getPortalProfiles !== 'function') return null;
+            const profiles = window.getPortalProfiles();
+            return profiles.find(p =>
+                (p.workerId && p.workerId === worker.id) ||
+                (p.portalPass && worker.portalPass && p.portalPass === worker.portalPass) ||
+                (p.nome && worker.name && p.nome.trim().toLowerCase() === worker.name.trim().toLowerCase())
+            ) || null;
+        }
+
+        function renderReadOnlyPortalDossier(worker) {
+            const container = document.getElementById('portal-readonly-dossier-body');
+            if (!container || !worker) return;
+
+            const prof = findPortalProfileForWorker(worker) || {};
+            const resumo = prof.resumo || {};
+            const ficha = prof.fichaPessoal || {};
+            const contactos = prof.contactos || {};
+            const ausencias = Array.isArray(prof.ausencias) ? prof.ausencias : [];
+            const ferias = Array.isArray(prof.ferias) ? prof.ferias : [];
+
+            const valOrDash = (v) => (v && String(v).trim() !== '') ? v : '—';
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Assiduidade</span>
+                        <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${valOrDash(resumo.assiduidade)}</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Pontualidade</span>
+                        <div class="text-sm font-extrabold text-sky-300 mt-0.5">${valOrDash(resumo.pontualidade)}</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Saldo de Férias</span>
+                        <div class="text-sm font-extrabold text-amber-300 mt-0.5">${valOrDash(resumo.saldoFerias)}</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Aniversário</span>
+                        <div class="text-sm font-extrabold text-white mt-0.5">${valOrDash(resumo.aniversario)}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-1.5">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-edm-300 mb-1">Ficha Pessoal &amp; Horário</div>
+                        <div><span class="text-slate-400">Departamento:</span> <strong>${valOrDash(prof.departamento || worker.role)}</strong></div>
+                        <div><span class="text-slate-400">Horário Semanal:</span> <strong>${valOrDash(resumo.horarioSemanal)}</strong></div>
+                        <div><span class="text-slate-400">Documento / BI:</span> <strong>${valOrDash(ficha.docId)}</strong> (${valOrDash(ficha.docValidade)})</div>
+                        <div><span class="text-slate-400">Admissão:</span> <strong>${valOrDash(ficha.admissao)}</strong></div>
+                        <div><span class="text-slate-400">NIF / NISS:</span> <strong>${valOrDash(ficha.nif)}</strong></div>
+                        <div><span class="text-slate-400">NIB / Banco:</span> <strong>${valOrDash(ficha.nib)}</strong></div>
+                        <div><span class="text-slate-400">Observações Ficha:</span> <strong>${valOrDash(ficha.extraFicha)}</strong></div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-1.5">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-edm-300 mb-1">Contactos</div>
+                        <div><span class="text-slate-400">Telefone:</span> <strong>${valOrDash(contactos.telefone)}</strong></div>
+                        <div><span class="text-slate-400">E-mail:</span> <strong>${valOrDash(contactos.email)}</strong></div>
+                        <div><span class="text-slate-400">Morada:</span> <strong>${valOrDash(contactos.morada)}</strong></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">Ausências Registadas</div>
+                        ${ausencias.length ? ausencias.map(a => `
+                            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <div class="font-bold text-white">${valOrDash(a.tipo)}</div>
+                                <div class="text-[11px] text-slate-400">${valOrDash(a.inicio)} → ${valOrDash(a.fim)}</div>
+                                <div class="text-[11px] text-slate-300">${valOrDash(a.detalhe)}</div>
+                            </div>
+                        `).join('') : '<p class="text-slate-400">Sem ausências lançadas pela chefia.</p>'}
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Férias Registadas</div>
+                        <div class="text-[11px] text-slate-400">Resumo: <strong class="text-slate-200">${valOrDash(resumo.feriasResumo)}</strong></div>
+                        ${ferias.length ? ferias.map(fe => `
+                            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <div class="font-bold text-white">Ano ${valOrDash(fe.ano)} • ${valOrDash(fe.estado)}</div>
+                                <div class="text-[11px] text-slate-300">${valOrDash(fe.periodo)}</div>
+                            </div>
+                        `).join('') : '<p class="text-slate-400">Sem férias lançadas pela chefia.</p>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.refreshReadOnlyDossierIfOpen = function() {
+            if (authenticatedWorker) {
+                renderReadOnlyPortalDossier(authenticatedWorker);
+            }
+        };
+
         function setWorkerPortalSubTab(tabName) {
             const overviewPanel = document.getElementById('portal-subtab-overview');
             const salaryPanel = document.getElementById('portal-subtab-salary');
+            const dossierPanel = document.getElementById('portal-subtab-dossier');
             const btnOverview = document.getElementById('portal-subtab-btn-overview');
             const btnSalary = document.getElementById('portal-subtab-btn-salary');
+            const btnDossier = document.getElementById('portal-subtab-btn-dossier');
             const activeColor = getComputedStyle(document.documentElement).getPropertyValue('--neon-color').trim() || '#F26522';
 
+            [overviewPanel, salaryPanel, dossierPanel].forEach(p => { if (p) p.classList.add('hidden'); });
+            [btnOverview, btnSalary, btnDossier].forEach(b => {
+                if (b) {
+                    b.style.background = '#0F172A';
+                    b.style.color = '#CBD5E1';
+                }
+            });
+
             if (tabName === 'salary') {
-                overviewPanel.classList.add('hidden');
                 salaryPanel.classList.remove('hidden');
                 btnSalary.style.background = activeColor;
                 btnSalary.style.color = '#ffffff';
-                btnOverview.style.background = '#0F172A';
-                btnOverview.style.color = '#CBD5E1';
                 if (authenticatedWorker) renderWorkerSalaryAndHistorySubTab(authenticatedWorker);
+            } else if (tabName === 'dossier') {
+                dossierPanel.classList.remove('hidden');
+                btnDossier.style.background = activeColor;
+                btnDossier.style.color = '#ffffff';
+                if (authenticatedWorker) renderReadOnlyPortalDossier(authenticatedWorker);
             } else {
-                salaryPanel.classList.add('hidden');
                 overviewPanel.classList.remove('hidden');
                 btnOverview.style.background = activeColor;
                 btnOverview.style.color = '#ffffff';
-                btnSalary.style.background = '#0F172A';
-                btnSalary.style.color = '#CBD5E1';
             }
         }
 
@@ -1992,7 +2337,21 @@
             e.preventDefault();
             const pass = document.getElementById('worker-portal-login-pass').value.trim();
             const workers = window.getWorkers();
-            const worker = workers.find(w => w.portalPass === pass);
+            let worker = workers.find(w => w.portalPass === pass);
+
+            if (!worker && typeof window.getPortalProfiles === 'function') {
+                const prof = window.getPortalProfiles().find(p => p.portalPass && p.portalPass === pass);
+                if (prof) {
+                    worker = {
+                        id: prof.workerId || prof.id,
+                        name: prof.nome || 'Colaborador',
+                        role: prof.departamento || 'Colaborador',
+                        photo: `https://ui-avatars.com/api/?name=${encodeURIComponent(prof.nome || 'MG')}&background=F26522&color=fff&size=256`,
+                        statusMode: 'active',
+                        salary: 0
+                    };
+                }
+            }
 
             if (!worker) {
                 showToast('❌ Senha pessoal incorreta.');
@@ -2005,6 +2364,7 @@
             document.getElementById('portal-dashboard-screen').classList.remove('hidden');
             setWorkerPortalSubTab('overview');
             renderWorkerPortalDashboard(worker);
+            renderReadOnlyPortalDossier(worker);
             showToast(`Bem-vindo, ${worker.name}!`);
         }
 
@@ -2446,7 +2806,236 @@
             if (tab === 'reports') { populateReportWorkerSelect(); renderAuditReports(); }
             if (tab === 'history') { populateAdminDossierSelect(); renderGlobalAuditHistory(); }
             if (tab === 'notices') populateExportWorkerSelect();
+            if (tab === 'portal_rh') { populateRhWorkerSelect(); renderStagedListsInAdmin(); }
         }
+
+        function setRhSubTab(sub) {
+            const panels = ['resumo', 'ficha', 'contactos', 'ausencias', 'ferias'];
+            panels.forEach(p => {
+                const panelEl = document.getElementById(`rh-subpanel-${p}`);
+                const btnEl = document.getElementById(`rh-subbtn-${p}`);
+                if (panelEl) panelEl.classList.toggle('hidden', p !== sub);
+                if (btnEl) {
+                    btnEl.className = p === sub
+                        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-edm-600 text-white'
+                        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+        }
+
+        function rhVal(id) {
+            const el = document.getElementById(id);
+            return el ? el.value.trim() : '';
+        }
+
+        function setRhVal(id, v) {
+            const el = document.getElementById(id);
+            if (el) el.value = v || '';
+        }
+
+        window.populateRhWorkerSelect = function() {
+            const sel = document.getElementById('rh-worker-select');
+            if (!sel) return;
+            const current = sel.value;
+            const workers = window.getWorkers();
+            sel.innerHTML = '<option value="">-- Novo / Manual --</option>' + workers.map(w =>
+                `<option value="${w.id}">${w.name} (${w.role})</option>`
+            ).join('');
+            if (current) sel.value = current;
+        };
+
+        function renderStagedListsInAdmin() {
+            const ferBox = document.getElementById('rh-ferias-preview-list');
+            if (ferBox) {
+                ferBox.innerHTML = stagedVacationsAdmin.length
+                    ? stagedVacationsAdmin.map((f, idx) => `
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex justify-between items-center">
+                            <span><strong>Ano ${f.ano || '—'}</strong> • ${f.periodo || '—'} • <span class="font-bold text-amber-800">${f.estado || 'Marcada'}</span></span>
+                            <button type="button" onclick="removeStagedVacation(${idx})" class="text-rose-600 font-bold text-xs">Remover</button>
+                        </div>
+                    `).join('')
+                    : '<p class="text-slate-400">Nenhuma férias adicionada nesta sessão.</p>';
+            }
+        }
+
+        window.stageVacationEntryInAdmin = function() {
+            const ano = rhVal('rh-fer-ano') || String(new Date().getFullYear());
+            const periodo = rhVal('rh-fer-periodo');
+            const estado = rhVal('rh-fer-estado') || 'Férias marcadas';
+            if (!periodo) {
+                showToast('Indica o período/datas das férias para marcar.');
+                return;
+            }
+            stagedVacationsAdmin.unshift({ ano, periodo, estado });
+            setRhVal('rh-fer-periodo', '');
+            setRhVal('rh-fer-estado', '');
+            renderStagedListsInAdmin();
+            showToast('Férias adicionadas ao rascunho. Clica em Guardar Registo.');
+        };
+
+        window.removeStagedVacation = function(idx) {
+            stagedVacationsAdmin.splice(idx, 1);
+            renderStagedListsInAdmin();
+        };
+
+        window.loadPortalProfileToAdminForm = function() {
+            const wId = rhVal('rh-worker-select');
+            const workers = window.getWorkers();
+            const profiles = typeof window.getPortalProfiles === 'function' ? window.getPortalProfiles() : [];
+            const w = workers.find(x => x.id === wId);
+            const prof = profiles.find(p => p.workerId === wId || p.id === wId);
+
+            if (!w && !prof) {
+                clearPortalProfileForm(false);
+                return;
+            }
+
+            setRhVal('rh-nome', (prof && prof.nome) || (w && w.name) || '');
+            setRhVal('rh-portal-pass', (prof && prof.portalPass) || (w && w.portalPass) || '');
+            setRhVal('rh-departamento', (prof && prof.departamento) || (w && w.role) || '');
+
+            const r = (prof && prof.resumo) || {};
+            setRhVal('rh-assiduidade', r.assiduidade);
+            setRhVal('rh-pontualidade', r.pontualidade);
+            setRhVal('rh-horario-semanal', r.horarioSemanal);
+            setRhVal('rh-aniversario', r.aniversario);
+            setRhVal('rh-saldo-ferias', r.saldoFerias);
+            setRhVal('rh-ferias-resumo', r.feriasResumo);
+
+            const f = (prof && prof.fichaPessoal) || {};
+            setRhVal('rh-doc-id', f.docId);
+            setRhVal('rh-doc-validade', f.docValidade);
+            setRhVal('rh-admissao', f.admissao);
+            setRhVal('rh-nif', f.nif);
+            setRhVal('rh-nib', f.nib);
+            setRhVal('rh-extra-ficha', f.extraFicha);
+
+            const c = (prof && prof.contactos) || {};
+            setRhVal('rh-telefone', c.telefone);
+            setRhVal('rh-email', c.email);
+            setRhVal('rh-morada', c.morada);
+
+            stagedVacationsAdmin = Array.isArray(prof && prof.ferias) ? [...prof.ferias] : [];
+            renderStagedListsInAdmin();
+
+            const ausBox = document.getElementById('rh-ausencias-preview-list');
+            const ausList = Array.isArray(prof && prof.ausencias) ? prof.ausencias : [];
+            if (ausBox) {
+                ausBox.innerHTML = ausList.length
+                    ? ausList.map(a => `<div class="p-2 rounded-xl bg-slate-50 border"><strong>${a.tipo}</strong> • ${a.inicio || ''} → ${a.fim || ''} • ${a.detalhe || ''}</div>`).join('')
+                    : '<p class="text-slate-400">Sem ausências guardadas para este colaborador.</p>';
+            }
+        };
+
+        window.clearPortalProfileForm = function(resetSelect = true) {
+            if (resetSelect) setRhVal('rh-worker-select', '');
+            [
+                'rh-nome', 'rh-portal-pass', 'rh-departamento',
+                'rh-assiduidade', 'rh-pontualidade', 'rh-horario-semanal',
+                'rh-aniversario', 'rh-saldo-ferias', 'rh-ferias-resumo',
+                'rh-doc-id', 'rh-doc-validade', 'rh-admissao',
+                'rh-nif', 'rh-nib', 'rh-extra-ficha',
+                'rh-telefone', 'rh-email', 'rh-morada',
+                'rh-aus-tipo', 'rh-aus-inicio', 'rh-aus-fim', 'rh-aus-detalhe',
+                'rh-fer-ano', 'rh-fer-periodo', 'rh-fer-estado'
+            ].forEach(id => setRhVal(id, ''));
+            stagedVacationsAdmin = [];
+            renderStagedListsInAdmin();
+            const ausBox = document.getElementById('rh-ausencias-preview-list');
+            if (ausBox) ausBox.innerHTML = '';
+        };
+
+        window.savePortalProfileFromAdmin = async function() {
+            const selId = rhVal('rh-worker-select');
+            const nome = rhVal('rh-nome');
+            if (!nome && !selId) {
+                showToast('Escreve o nome ou seleciona um colaborador para guardar.');
+                return;
+            }
+
+            const workers = window.getWorkers();
+            const matchedWorker = workers.find(w => w.id === selId || (nome && w.name.toLowerCase() === nome.toLowerCase()));
+            const profiles = typeof window.getPortalProfiles === 'function' ? window.getPortalProfiles() : [];
+            const existingProf = profiles.find(p =>
+                (matchedWorker && (p.workerId === matchedWorker.id || p.id === matchedWorker.id)) ||
+                (selId && p.id === selId) ||
+                (nome && p.nome && p.nome.toLowerCase() === nome.toLowerCase())
+            ) || {};
+
+            const finalNome = nome || (matchedWorker && matchedWorker.name) || 'Colaborador';
+            const finalWorkerId = (matchedWorker && matchedWorker.id) || existingProf.workerId || '';
+            const profileId = existingProf.id || (finalWorkerId ? 'prof_' + finalWorkerId : 'prof_' + Date.now());
+
+            const ausList = Array.isArray(existingProf.ausencias) ? [...existingProf.ausencias] : [];
+            const ausTipo = rhVal('rh-aus-tipo');
+            const ausInicio = rhVal('rh-aus-inicio');
+            const ausFim = rhVal('rh-aus-fim');
+            const ausDetalhe = rhVal('rh-aus-detalhe');
+            if (ausTipo || ausInicio || ausFim || ausDetalhe) {
+                ausList.unshift({
+                    tipo: ausTipo || 'Ausência registada',
+                    inicio: ausInicio,
+                    fim: ausFim,
+                    detalhe: ausDetalhe
+                });
+            }
+
+            const ferList = [...stagedVacationsAdmin];
+            const ferAno = rhVal('rh-fer-ano');
+            const ferPeriodo = rhVal('rh-fer-periodo');
+            const ferEstado = rhVal('rh-fer-estado');
+            if (ferAno || ferPeriodo || ferEstado) {
+                ferList.unshift({
+                    ano: ferAno || String(new Date().getFullYear()),
+                    periodo: ferPeriodo,
+                    estado: ferEstado || 'Férias registadas'
+                });
+            }
+
+            const payload = {
+                id: profileId,
+                workerId: finalWorkerId,
+                nome: finalNome,
+                portalPass: rhVal('rh-portal-pass') || (matchedWorker && matchedWorker.portalPass) || existingProf.portalPass || '',
+                departamento: rhVal('rh-departamento') || (matchedWorker && matchedWorker.role) || existingProf.departamento || '',
+                resumo: {
+                    assiduidade: rhVal('rh-assiduidade'),
+                    pontualidade: rhVal('rh-pontualidade'),
+                    horarioSemanal: rhVal('rh-horario-semanal'),
+                    aniversario: rhVal('rh-aniversario'),
+                    saldoFerias: rhVal('rh-saldo-ferias'),
+                    feriasResumo: rhVal('rh-ferias-resumo')
+                },
+                fichaPessoal: {
+                    docId: rhVal('rh-doc-id'),
+                    docValidade: rhVal('rh-doc-validade'),
+                    admissao: rhVal('rh-admissao'),
+                    nif: rhVal('rh-nif'),
+                    nib: rhVal('rh-nib'),
+                    extraFicha: rhVal('rh-extra-ficha')
+                },
+                contactos: {
+                    telefone: rhVal('rh-telefone'),
+                    email: rhVal('rh-email'),
+                    morada: rhVal('rh-morada')
+                },
+                ausencias: ausList,
+                ferias: ferList,
+                updatedAt: new Date().toLocaleString('pt-PT')
+            };
+
+            try {
+                await window.dbSavePortalProfile(payload);
+                ['rh-aus-tipo', 'rh-aus-inicio', 'rh-aus-fim', 'rh-aus-detalhe', 'rh-fer-ano', 'rh-fer-periodo', 'rh-fer-estado'].forEach(id => setRhVal(id, ''));
+                stagedVacationsAdmin = [...ferList];
+                renderStagedListsInAdmin();
+                if (typeof window.refreshReadOnlyDossierIfOpen === 'function') window.refreshReadOnlyDossierIfOpen();
+                showToast(`✅ Ficha/Portal guardado para ${finalNome}!`);
+            } catch (err) {
+                console.error(err);
+                showToast('✅ Guardado localmente (verifique ligação ao Firestore).');
+            }
+        };
 
         window.renderDashboard = function() {
             const workers = window.getWorkers();
@@ -2849,34 +3438,48 @@
                     <div class="bg-white p-5 rounded-3xl border shadow-sm space-y-3">
                         <h5 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-shield-halved mr-1 text-edm-600"></i> Justificações & Comprovativos</h5>
                         <div class="space-y-2 max-h-72 overflow-y-auto">
-                            ${justs.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center"><span>${j.date}: ${j.reason}</span>${j.proofImage ? '<button type="button" onclick="openZoomImage(\''+j.proofImage+'\')" class="px-2 py-1 bg-edm-600 text-white rounded font-bold">Ver Comprovativo</button>' : ''}</div>`).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
+                            ${justs.map(j => `
+                                <div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex justify-between items-center">
+                                    <div>
+                                        <p class="font-bold">${j.date} — ${j.reason}</p>
+                                    </div>
+                                    ${j.proofImage ? `<img src="${j.proofImage}" class="w-10 h-10 rounded-lg object-cover cursor-pointer shadow" onclick="openZoomImage(this.src)">` : ''}
+                                </div>
+                            `).join('') || '<p class="text-xs text-slate-400">Nenhuma justificação.</p>'}
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        window.populateAdminDossierSelect = function() {
+        function populateAdminDossierSelect() {
             const sel = document.getElementById('admin-dossier-select');
             if (!sel) return;
             const currentVal = sel.value;
-            sel.innerHTML = window.getWorkers().map(w => `<option value="${w.id}">Ficha 360º: ${w.name} (${w.role})</option>`).join('');
+            sel.innerHTML = '<option value="">-- Escolha um Colaborador --</option>' +
+                window.getWorkers().map(w => `<option value="${w.id}">${w.name} (${w.role})</option>`).join('');
             if (currentVal) sel.value = currentVal;
-            renderWorkerDossierFromAdmin();
-        };
+        }
 
         window.renderWorkerDossierFromAdmin = function() {
             const workerId = document.getElementById('admin-dossier-select')?.value;
             const container = document.getElementById('admin-dossier-container');
-            if (!container || !workerId) return;
+            if (!container) return;
+            if (!workerId) {
+                container.innerHTML = '<p class="text-center text-slate-400 text-sm py-6">Selecione um colaborador acima para abrir o dossier completo.</p>';
+                return;
+            }
             container.innerHTML = buildWorkerFicheHtml(workerId, true);
         };
 
         window.openFullScreenWorkerFiche = function() {
             const workerId = document.getElementById('admin-dossier-select')?.value;
+            if (!workerId) {
+                showToast('Selecione primeiro um colaborador na Ficha 360º.');
+                return;
+            }
             const w = window.getWorkers().find(item => item.id === workerId);
-            if (!w) { showToast('Selecione um colaborador.'); return; }
-            document.getElementById('fullscreen-fiche-title').textContent = `Ficha 360º — ${w.name} (${w.role})`;
+            document.getElementById('fullscreen-fiche-title').textContent = `Ficha 360º — ${w ? w.name : 'Colaborador'}`;
             document.getElementById('fullscreen-fiche-body').innerHTML = buildWorkerFicheHtml(workerId, true);
             document.getElementById('modal-worker-fullscreen-fiche').classList.remove('hidden');
         };
@@ -2885,32 +3488,93 @@
             document.getElementById('modal-worker-fullscreen-fiche').classList.add('hidden');
         };
 
+        window.renderGlobalAuditHistory = function() {
+            const listEl = document.getElementById('global-audit-history-list');
+            if (!listEl) return;
+            const history = window.getHistory();
+            if (!history.length) {
+                listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Nenhum evento arquivado no histórico geral ainda.</p>';
+                return;
+            }
+            listEl.innerHTML = history.map(ev => `
+                <div class="p-3 rounded-2xl bg-slate-50 border flex items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-3 min-w-0">
+                        ${ev.capturedPhoto ? `<img src="${ev.capturedPhoto}" class="w-10 h-10 rounded-full object-cover border cursor-pointer shrink-0" onclick="openZoomImage(this.src)">` : `<div class="w-10 h-10 rounded-full bg-edm-100 text-edm-700 flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-clock-rotate-left"></i></div>`}
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 truncate">${ev.title}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${ev.description}</div>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="font-mono font-bold text-slate-700">${ev.dateStr || ''}</div>
+                        <div class="font-mono text-[10px] text-slate-400">${ev.timeStr || ''}</div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
         window.printCurrentWorkerDossierPDF = function() {
             const workerId = document.getElementById('admin-dossier-select')?.value;
+            if (!workerId) { showToast('Selecione um colaborador primeiro.'); return; }
             const w = window.getWorkers().find(item => item.id === workerId);
             if (!w) return;
-            const logs = window.getLogs().filter(l => l.workerId === workerId).sort((a, b) => a.date.localeCompare(b.date));
+            const html = buildWorkerFicheHtml(workerId, false);
+            printIsolatedFiche(html, `Ficha 360º - ${w.name}`);
+        };
+
+        async function saveSystemNotice(e) { e.preventDefault(); await window.dbSaveNotice(document.getElementById('notice-input-text').value.trim()); showToast('Aviso publicado no terminal!'); document.getElementById('notice-input-text').value = ''; }
+        async function clearSystemNotice() { await window.dbClearNotice(); showToast('Aviso removido.'); }
+
+        function populateExportWorkerSelect() {
+            const sel = document.getElementById('export-worker-select');
+            if (!sel) return;
+            sel.innerHTML = '<option value="ALL">Todos os Colaboradores (CSV)</option>' +
+                window.getWorkers().map(w => `<option value="${w.id}">${w.name}</option>`).join('');
+        }
+
+        window.downloadCustomExcelCSV = function() {
+            const start = document.getElementById('export-start-date').value;
+            const end = document.getElementById('export-end-date').value;
+            const logs = window.getLogs().filter(l => (!start || l.date >= start) && (!end || l.date <= end));
+            let csv = "Data,Colaborador,Regime,Entrada,Saida,Atraso(min),Horas_Extras\n";
+            logs.forEach(l => {
+                const w = window.getWorkers().find(item => item.id === l.workerId);
+                csv += `${l.date},"${w ? w.name : ''}",${l.intent},${l.checkIn},${l.checkOut||''},${l.delayMins||0},${l.extraHours||0}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `Relatorio_MAGUEZI_${start}_${end}.csv`; a.click();
+        };
+
+        window.downloadCorporatePhotoDossierPDF = function() {
+            const start = document.getElementById('export-start-date').value;
+            const end = document.getElementById('export-end-date').value;
+            const targetId = document.getElementById('export-worker-select').value;
+            if (!targetId || targetId === 'ALL') {
+                showToast('⚠️ Selecione um colaborador específico no menu para gerar a Ficha com Foto.');
+                return;
+            }
+            const w = window.getWorkers().find(item => item.id === targetId);
+            if (!w) return;
+            const logs = window.getLogs().filter(l => l.workerId === targetId && (!start || l.date >= start) && (!end || l.date <= end));
 
             const html = `
-                <div style="display: flex; align-items: center; gap: 18px; background: #fff8f2; border: 2px solid #fed7aa; padding: 16px; border-radius: 14px; margin-bottom: 18px;">
-                    <img src="${w.photo}" alt="${w.name}" style="width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid #f26522;">
-                    <div style="font-size: 13px;">
-                        <div style="font-size: 17px; font-weight: 800; color: #0f172a;">${w.name}</div>
-                        <div style="margin-top: 4px;"><strong>Cargo:</strong> ${w.role}</div>
-                        <div><strong>Salário Base:</strong> ${Number(w.salary||0).toLocaleString('pt-PT')} MZN</div>
-                        <div><strong>Estado:</strong> ${String(w.statusMode || '').toUpperCase()}</div>
+                <div style="display:flex; align-items:center; gap:16px; background:#fff8f2; border:2px solid #fed7aa; padding:16px; border-radius:12px; margin-bottom:18px;">
+                    <img src="${w.photo}" alt="${w.name}" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:3px solid #f26522;">
+                    <div>
+                        <div style="font-size:17px; font-weight:800; color:#0f172a;">${w.name}</div>
+                        <div style="font-size:12px; color:#475569;"><strong>Cargo:</strong> ${w.role} • <strong>Período:</strong> ${start || 'Início'} a ${end || 'Atual'}</div>
+                        <div style="font-size:11px; color:#c2410c; font-weight:700; margin-top:4px;">PIN Portaria: ${w.pin || '-'} | Senha Portal: ${w.portalPass || '-'}</div>
                     </div>
                 </div>
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                     <thead>
-                        <tr style="background: #f26522; color: #ffffff;">
+                        <tr style="background: #f1f5f9;">
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Data</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Regime</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Entrada</th>
                             <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Saída</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Normais</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Extras</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Atraso</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -2920,179 +3584,33 @@
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn}</td>
                                 <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkOut || 'Em Curso'}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.normalHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.extraHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}</td>
+                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins || 0} min</td>
                             </tr>
-                        `).join('') || '<tr><td colspan="7" style="border: 1px solid #cbd5e1; padding: 12px; text-align: center;">Sem registos.</td></tr>'}
+                        `).join('')}
                     </tbody>
                 </table>
             `;
-            printIsolatedFiche(html, `Ficha 360º - ${w.name}`);
+            printIsolatedFiche(html, `Ficha Corporativa - ${w.name}`);
         };
-
-        window.renderGlobalAuditHistory = function() {
-            const container = document.getElementById('global-audit-history-list');
-            if (!container) return;
-            const history = window.getHistory();
-
-            if (history.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Nenhum evento registado no histórico geral ainda.</p>';
-                return;
-            }
-
-            container.innerHTML = history.map(h => `
-                <div class="p-3 rounded-2xl bg-slate-50 border flex items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center gap-3 min-w-0">
-                        ${h.capturedPhoto ? `<img src="${h.capturedPhoto}" class="w-9 h-9 rounded-full object-cover border cursor-pointer shrink-0" onclick="openZoomImage(this.src)" title="Ver captura">` : `<div class="w-9 h-9 rounded-full bg-edm-100 text-edm-600 flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-clock-rotate-left"></i></div>`}
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-800 truncate">${h.title} <span class="text-[10px] font-normal text-slate-400">(${h.dateStr} às ${h.timeStr})</span></p>
-                            <p class="text-[11px] text-slate-500 truncate">${h.description}</p>
-                        </div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-md bg-white border text-[10px] font-bold text-slate-600 shrink-0">${h.category}</span>
-                </div>
-            `).join('');
-        };
-
-        window.populateExportWorkerSelect = function() {
-            const sel = document.getElementById('export-worker-select');
-            if (!sel) return;
-            const opts = window.getWorkers().map(w => `<option value="${w.id}">👤 ${w.name} (${w.role})</option>`).join('');
-            sel.innerHTML = opts;
-        };
-
-        window.downloadCustomExcelCSV = function() {
-            const startDate = document.getElementById('export-start-date').value;
-            const endDate = document.getElementById('export-end-date').value;
-            const targetWorkerId = document.getElementById('export-worker-select').value;
-            const logs = window.getLogs();
-            const workers = window.getWorkers();
-
-            const filteredLogs = logs.filter(l => {
-                if (startDate && l.date < startDate) return false;
-                if (endDate && l.date > endDate) return false;
-                if (targetWorkerId && l.workerId !== targetWorkerId) return false;
-                return true;
-            });
-
-            let csv = '\uFEFFEmpresa;Data;Colaborador;Regime;Entrada;Saida;Horas Normais;Horas Extras;Atraso (min)\n';
-            filteredLogs.forEach(l => {
-                const w = workers.find(item => item.id === l.workerId) || { name: 'Desconhecido' };
-                csv += `MAGUÊZI,SA;${l.date};${w.name};${l.intent};${l.checkIn};${l.checkOut || 'Em Curso'};${l.normalHours || 0};${l.extraHours || 0};${l.delayMins || 0}\n`;
-            });
-
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `MAGUEZI_SA_Relatorio_${startDate}_a_${endDate}.csv`;
-            link.click();
-            showToast('Ficheiro CSV baixado com sucesso!');
-        };
-
-        window.downloadCorporatePhotoDossierPDF = function() {
-            const workerId = document.getElementById('export-worker-select').value;
-            const startDate = document.getElementById('export-start-date').value;
-            const endDate = document.getElementById('export-end-date').value;
-            const workers = window.getWorkers();
-            const logs = window.getLogs();
-
-            const worker = workers.find(w => w.id === workerId);
-            if (!worker) { showToast('❌ Selecione um colaborador válido.'); return; }
-
-            const workerLogs = logs.filter(l => {
-                if (l.workerId !== workerId) return false;
-                if (startDate && l.date < startDate) return false;
-                if (endDate && l.date > endDate) return false;
-                return true;
-            }).sort((a, b) => a.date.localeCompare(b.date));
-
-            const html = `
-                <div style="font-size: 11px; color: #475569; margin-bottom: 12px;">
-                    <strong>Período:</strong> ${startDate || 'Início'} a ${endDate || 'Hoje'}
-                </div>
-                <div style="display: flex; align-items: center; gap: 18px; background: #fff8f2; border: 2px solid #fed7aa; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
-                    <img src="${worker.photo}" alt="${worker.name}" style="width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid #f26522;">
-                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; font-size: 13px; width: 100%;">
-                        <div><strong>Nome:</strong> ${worker.name}</div>
-                        <div><strong>Cargo:</strong> ${worker.role}</div>
-                        <div><strong>Salário Base:</strong> ${Number(worker.salary||0).toLocaleString('pt-PT')} MZN</div>
-                        <div><strong>Estado:</strong> ${String(worker.statusMode || '').toUpperCase()}</div>
-                    </div>
-                </div>
-                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
-                    <thead>
-                        <tr style="background: #f26522; color: #ffffff;">
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Data</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Regime</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Entrada</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Saída</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Normais</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Horas Extras</th>
-                            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${workerLogs.map(l => `
-                            <tr>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.date}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.intent}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkIn}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.checkOut || 'Em Curso'}</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.normalHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.extraHours || 0}h</td>
-                                <td style="border: 1px solid #cbd5e1; padding: 8px;">${l.delayMins > 0 ? 'Atraso ('+l.delayMins+'m)' : 'Pontual'}</td>
-                            </tr>
-                        `).join('') || '<tr><td colspan="7" style="border: 1px solid #cbd5e1; padding: 12px; text-align: center; color: #94a3b8;">Nenhum registo no período selecionado.</td></tr>'}
-                    </tbody>
-                </table>
-                <div style="margin-top: 36px; display: flex; justify-content: space-between; font-size: 12px; color: #475569;">
-                    <div>Assinatura do Colaborador: ___________________________</div>
-                    <div>Validação Chefia MAGUÊZI,SA: ___________________________</div>
-                </div>
-            `;
-            printIsolatedFiche(html, `Ficha de Identificação - ${worker.name}`);
-        };
-
-        async function saveSystemNotice(e) {
-            e.preventDefault();
-            const text = document.getElementById('notice-input-text').value.trim();
-            if (!text) return;
-            await window.dbSaveNotice(text);
-            showToast('Aviso publicado no terminal!');
-            e.target.reset();
-        }
-
-        async function clearSystemNotice() { await window.dbClearNotice(); showToast('Aviso removido.'); }
 
         function executeSystemWipeStep1() {
-            if (!isAdminAuthenticated) { showToast('🚫 Apenas o chefe pode iniciar a limpeza.'); return; }
+            if (!isAdminAuthenticated) { showToast('🚫 Apenas o chefe pode limpar dados.'); return; }
             document.getElementById('wipe-confirm-pass').value = '';
             document.getElementById('modal-wipe-confirm').classList.remove('hidden');
         }
 
         async function executeSystemWipeFinal() {
             const pass = document.getElementById('wipe-confirm-pass').value.trim();
-            if (!isAdminAuthenticated || pass !== getEffectiveAdminSecret()) {
-                showToast('❌ Senha de administrador incorreta! Apenas o chefe pode apagar o histórico.');
+            if (pass !== getEffectiveAdminSecret()) {
+                showToast('❌ Senha de administrador incorreta!');
                 return;
             }
-
             document.getElementById('modal-wipe-confirm').classList.add('hidden');
-            showToast('🧹 A limpar todos os registos do sistema...');
-
-            try {
-                await window.wipeEntireSystemDatabase();
-                await window.logSystemEvent('SISTEMA', 'Reset Total pelo Chefe', 'O histórico geral foi limpo e reiniciado do zero pelo administrador.', 'Alberto');
-                showToast('✅ Sistema limpo com sucesso pelo administrador! Tudo a zero.');
-                setAdminTab('dashboard');
-            } catch (err) {
-                console.error(err);
-                showToast('❌ Erro ao limpar o sistema.');
-            }
+            await window.wipeEntireSystemDatabase();
+            showToast('🧹 Histórico geral apagado pela chefia com sucesso!');
         }
 
-        window.onload = initSystem;
+        window.addEventListener('DOMContentLoaded', initSystem);
     </script>
 </body>
 </html>
