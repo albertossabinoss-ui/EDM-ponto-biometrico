@@ -1541,6 +1541,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyQkKqa-vrWzyJx10fKhtn-s1ZBNY5CMM",
@@ -1554,6 +1555,9 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const auth = getAuth(app);
+window.firebaseAdminLogin = (email, password) => signInWithEmailAndPassword(auth, email, password);
+window.firebaseAdminLogout = () => signOut(auth);
 
         let stateWorkers = [];
         let stateLogs = [];
@@ -2763,15 +2767,19 @@
 
         function closeAdminLoginModal() { document.getElementById('modal-admin-login').classList.add('hidden'); }
 
-        function verifyAdminLogin(e) {
-            e.preventDefault();
-            if (document.getElementById('admin-password-input').value.trim() === getEffectiveAdminSecret()) {
-                isAdminAuthenticated = true;
-                closeAdminLoginModal();
-                switchToAdminView();
-                showToast('Bem-vindo, Alberto!');
-            } else { showToast('Credencial incorreta.'); }
-        }
+   async function verifyAdminLogin(e) {
+    e.preventDefault();
+    const pass = document.getElementById('admin-password-input').value.trim();
+    try {
+        await window.firebaseAdminLogin('albertossabinoss@gmail.com', pass);
+        isAdminAuthenticated = true;
+        closeAdminLoginModal();
+        switchToAdminView();
+        showToast('Bem-vindo, Alberto!');
+    } catch (err) {
+        showToast('Credencial incorreta ou acesso negado.');
+    }
+}
 
         function switchToAdminView() {
             document.getElementById('view-terminal').classList.add('hidden');
