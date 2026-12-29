@@ -1541,8 +1541,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+       import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         const firebaseConfig = {
   apiKey: "AIzaSyDP4z2I_8AG8Mt7Fr32Q-yH9wk_KxJYImw",
   authDomain: "edm-ponto-digital.firebaseapp.com",
@@ -1582,49 +1581,75 @@ window.firebaseAdminLogout = () => signOut(auth);
             } catch (e) {}
         }
 
-        onSnapshot(collection(db, "workers"), (snapshot) => {
-            stateWorkers = snapshot.docs.map(d => d.data());
-            refreshAllUI();
-        });
+let firestoreUnsubs = [];
 
-        onSnapshot(collection(db, "logs"), (snapshot) => {
-            stateLogs = snapshot.docs.map(d => d.data());
-            refreshAllUI();
-        });
+function clearFirestoreListeners() {
+    firestoreUnsubs.forEach(unsub => {
+        try { unsub(); } catch (_) {}
+    });
+    firestoreUnsubs = [];
+}
 
-        onSnapshot(collection(db, "justifications"), (snapshot) => {
-            stateJustifications = snapshot.docs.map(d => d.data());
-            refreshAllUI();
-        });
+function attachFirestoreListeners() {
+    clearFirestoreListeners();
 
-        onSnapshot(collection(db, "audit_history"), (snapshot) => {
-            stateHistory = snapshot.docs.map(d => d.data()).sort((a, b) => b.timestamp - a.timestamp);
-            refreshAllUI();
-        });
+    const bindCol = (colName, onData) => {
+        const unsub = onSnapshot(
+            collection(db, colName),
+            (snapshot) => {
+                onData(snapshot);
+                refreshAllUI();
+            },
+            (err) => {
+                console.warn(`Listener ${colName} aguardando sessão/permissão:`, err?.code || err);
+            }
+        );
+        firestoreUnsubs.push(unsub);
+    };
 
-        onSnapshot(collection(db, "salary_advances"), (snapshot) => {
-            stateAdvances = snapshot.docs.map(d => d.data()).sort((a, b) => b.timestamp - a.timestamp);
-            refreshAllUI();
-        });
+    bindCol("workers", (snap) => { stateWorkers = snap.docs.map(d => d.data()); });
+    bindCol("logs", (snap) => { stateLogs = snap.docs.map(d => d.data()); });
+    bindCol("justifications", (snap) => { stateJustifications = snap.docs.map(d => d.data()); });
+    bindCol("audit_history", (snap) => {
+        stateHistory = snap.docs.map(d => d.data()).sort((a, b) => b.timestamp - a.timestamp);
+    });
+    bindCol("salary_advances", (snap) => {
+        stateAdvances = snap.docs.map(d => d.data()).sort((a, b) => b.timestamp - a.timestamp);
+    });
+    bindCol("portal_profiles", (snap) => {
+        const cloudList = snap.docs.map(d => d.data());
+        statePortalProfiles = cloudList;
+        saveLocalPortalProfilesFallback(cloudList);
+    });
+    bindCol("system_settings", (snap) => {
+        const noticeDoc = snap.docs.find(d => d.id === "active_notice");
+        stateNotice = noticeDoc ? noticeDoc.data() : null;
+        updateNoticeBannerUI();
 
-        onSnapshot(collection(db, "portal_profiles"), (snapshot) => {
-            const cloudList = snapshot.docs.map(d => d.data());
-            statePortalProfiles = cloudList;
-            saveLocalPortalProfilesFallback(cloudList);
-            refreshAllUI();
-        });
+        const secDoc = snap.docs.find(d => d.id === "admin_security");
+        const secData = secDoc ? secDoc.data() : null;
+        stateRemoteAdminPassword = (secData && typeof secData.password === "string" && secData.password.trim() !== "")
+            ? secData.password.trim()
+            : null;
+    });
+}
 
-        onSnapshot(collection(db, "system_settings"), (snapshot) => {
-            const noticeDoc = snapshot.docs.find(d => d.id === "active_notice");
-            stateNotice = noticeDoc ? noticeDoc.data() : null;
-            updateNoticeBannerUI();
-
-            const secDoc = snapshot.docs.find(d => d.id === "admin_security");
-            const secData = secDoc ? secDoc.data() : null;
-            stateRemoteAdminPassword = (secData && typeof secData.password === "string" && secData.password.trim() !== "")
-                ? secData.password.trim()
-                : null;
-        });
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        isAdminAuthenticated = true;
+        const btnText = document.getElementById("admin-btn-text");
+        if (btnText) btnText.textContent = "Gestão Ativa";
+        attachFirestoreListeners();
+    } else {
+        clearFirestoreListeners();
+        stateWorkers = [];
+        stateLogs = [];
+        stateJustifications = [];
+        stateHistory = [];
+        stateAdvances = [];
+        refreshAllUI();
+    }
+});
 
         window.getRemoteAdminPassword = () => stateRemoteAdminPassword;
 
@@ -2793,7 +2818,20 @@ window.firebaseAdminLogout = () => signOut(auth);
             renderTerminalRecentLogs();
         }
 
-        function logoutAdmin() { isAdminAuthenticated = false; document.getElementById('admin-btn-text').textContent = 'Área Restrita'; switchToTerminal(); }
+        async function logoutAdmin() {
+    try {
+        if (typeof window.firebaseAdminLogout === "function") {
+            await window.firebaseAdminLogout();
+        }
+    } catch (err) {
+        console.warn("Erro ao terminar sessão no Firebase:", err);
+    }
+    isAdminAuthenticated = false;
+    const btnText = document.getElementById('admin-btn-text');
+    if (btnText) btnText.textContent = 'Área Restrita';
+    switchToTerminal();
+    showToast('Sessão encerrada com segurança.');
+}
 
         function setAdminTab(tab) {
             document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
